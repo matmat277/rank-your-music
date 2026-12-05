@@ -1,7 +1,9 @@
 # Product Requirements Document (PRD) || Rank your music
+
 Mateus Neckel de Faveri || Projeto Rank your music
 
 ## 1. Visão geral e Objetivos
+
 **Rank your music** é uma aplicação web que permite aos usuários criar e gerenciar múltiplos rankings personalizados de músicas. Como objetivo
 
 ## 2. Atores do Sistema
@@ -31,7 +33,6 @@ Critérios de Aceitação:
 - Após o login, o usuário deve ser direcionado para sua área autenticada.
 
 US03 — Encerrar Sessão: Como um Usuário autenticado, quero encerrar minha sessão para impedir que outras pessoas utilizem minha conta no dispositivo.
-
 
 ### 🏆 Épico 2: Gerenciamento de Rankings
 
