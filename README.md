@@ -92,11 +92,11 @@ Para entender as regras de negócio, o escopo e a arquitetura técnica da aplica
 
 A aplicação possui quatro páginas:
 
-| Página | Desktop | Mobile |
-|--------|---------|--------|
-| `app/index.html` – Autenticação | (pendente) | (pendente) |
-| `app/search.html` – Busca e Adição | (pendente) | (pendente) |
+| Página                                         | Desktop    | Mobile     |
+| ---------------------------------------------- | ---------- | ---------- |
+| `app/index.html` – Autenticação                | (pendente) | (pendente) |
+| `app/search.html` – Busca e Adição             | (pendente) | (pendente) |
 | `app/ranking-detail.html` – Detalhe do Ranking | (pendente) | (pendente) |
-| `app/dashboard.html` – Dashboard | (pendente) | (pendente) |
+| `app/dashboard.html` – Dashboard               | (pendente) | (pendente) |
 
-*Capturas de tela em desktop e mobile devem ser adicionadas aqui para cada uma das quatro páginas acima.*
+_Capturas de tela em desktop e mobile devem ser adicionadas aqui para cada uma das quatro páginas acima._
