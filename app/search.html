@@ -904,38 +904,13 @@
     </footer>
     <!-- END: Main Footer -->
 
+    <!-- jQuery (ID 20) -->
+    <script src="../node_modules/jquery/dist/jquery.min.js"></script>
+    <!-- jQuery Mask Plugin (ID 21) -->
+    <script src="../node_modules/jquery-mask-plugin/dist/jquery.mask.min.js"></script>
     <!-- Bootstrap 5.3 Bundle JS -->
     <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-      // Live update rating range slider
-      const ratingRange = document.getElementById("ratingRange");
-      const ratingDisplay = document.getElementById("ratingDisplay");
-      if (ratingRange && ratingDisplay) {
-        ratingRange.addEventListener("input", function () {
-          ratingDisplay.textContent =
-            parseFloat(this.value).toFixed(1) + " / 10.0";
-        });
-      }
-
-      // Select Track function
-      function selectTrack(title, artist, thumb, score) {
-        document.getElementById("sidebarAlbumTitle").textContent = title;
-        document.getElementById("sidebarAlbumArtist").textContent = artist;
-        document.getElementById("sidebarAlbumThumb").src = thumb;
-        document.getElementById("ratingRange").value = score;
-        document.getElementById("ratingDisplay").textContent =
-          parseFloat(score).toFixed(1) + " / 10.0";
-        window.scrollTo({ top: 120, behavior: "smooth" });
-      }
-
-      // Confirm and Add Track Toast
-      function confirmAddTrack() {
-        const title = document.getElementById("sidebarAlbumTitle").textContent;
-        document.getElementById("toastTrackName").textContent = `"${title}"`;
-        const toastEl = document.getElementById("addTrackToast");
-        const toast = new bootstrap.Toast(toastEl, { delay: 4000 });
-        toast.show();
-      }
-    </script>
+    <!-- Módulos da aplicação (ID 18) -->
+    <script type="module" src="./js/search.js"></script>
   </body>
 </html>

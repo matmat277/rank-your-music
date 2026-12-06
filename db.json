@@ -1,0 +1,86 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "Julian Rey del Musica",
+      "email": "julian.reydelmusica@server.com",
+      "password": "secretPass1234#"
+    }
+  ],
+  "rankings": [
+    {
+      "id": "r1",
+      "userId": "1",
+      "name": "All-Time Essential Electronic",
+      "description": "IDM, minimal ambient, síntese modular e sistemas de som definitivos do final dos anos 90.",
+      "visibility": "public",
+      "createdAt": "2026-01-10T10:00:00Z",
+      "updatedAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": "r2",
+      "userId": "1",
+      "name": "2024 Heavy Rotation & Standouts",
+      "description": "Art rock de vanguarda, chamber pop exploratório e lançamentos que dominaram as audições.",
+      "visibility": "public",
+      "createdAt": "2026-02-15T10:00:00Z",
+      "updatedAt": "2026-02-15T10:00:00Z"
+    },
+    {
+      "id": "r3",
+      "userId": "1",
+      "name": "Late Night Ambient & Drone",
+      "description": "Camadas contínuas de sintetizadores, ruídos de fita analógica e texturas geradas para madrugada.",
+      "visibility": "private",
+      "createdAt": "2026-03-01T10:00:00Z",
+      "updatedAt": "2026-03-01T10:00:00Z"
+    },
+    {
+      "id": "r4",
+      "userId": "1",
+      "name": "Post-Punk & No Wave Deep Dive",
+      "description": "Guitarras angulares, precisão rítmica fria, linhas de baixo dub e gravações cruas de NY.",
+      "visibility": "public",
+      "createdAt": "2026-03-10T10:00:00Z",
+      "updatedAt": "2026-03-10T10:00:00Z"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "t1",
+      "rankingId": "r1",
+      "title": "Selected Ambient Works 85-92",
+      "artist": "Aphex Twin",
+      "year": 1992,
+      "label": "Apollo Records",
+      "genre": "IDM / Ambient Techno",
+      "score": 9.8,
+      "position": 1,
+      "albumArt": "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=140&q=80"
+    },
+    {
+      "id": "t2",
+      "rankingId": "r1",
+      "title": "Music Has the Right to Children",
+      "artist": "Boards of Canada",
+      "year": 1998,
+      "label": "Warp Records",
+      "genre": "Downtempo / Chillout / IDM",
+      "score": 9.5,
+      "position": 2,
+      "albumArt": "https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&w=140&q=80"
+    },
+    {
+      "id": "t3",
+      "rankingId": "r1",
+      "title": "Untrue",
+      "artist": "Burial",
+      "year": 2007,
+      "label": "Hyperdub",
+      "genre": "Future Garage / Dubstep",
+      "score": 9.4,
+      "position": 3,
+      "albumArt": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=140&q=80"
+    }
+  ]
+}

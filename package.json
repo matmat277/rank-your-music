@@ -7,7 +7,9 @@
     "doc": "docs"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "server": "json-server --watch db.json --port 3000",
+    "dev": "concurrently \"npm run server\" \"npm start\""
   },
   "repository": {
     "type": "git",
@@ -25,9 +27,11 @@
     "bootstrap": "^5.3.8",
     "bootstrap-icons": "^1.11.3",
     "jquery": "^4.0.0",
+    "jquery-mask-plugin": "^1.14.16",
     "uuid": "^14.0.2"
   },
   "devDependencies": {
-    "gh-pages": "^6.3.0"
+    "gh-pages": "^6.3.0",
+    "json-server": "^1.0.0-beta.15"
   }
 }
