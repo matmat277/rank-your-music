@@ -18,7 +18,9 @@ function isValidEmail(email) {
  */
 function isValidPhone(phone) {
   const trimmed = String(phone || "").trim();
-  if (!trimmed) return true;
+  if (!trimmed) {
+    return true;
+  }
   return PHONE_REGEX.test(trimmed);
 }
 
@@ -57,15 +59,16 @@ function isValidScore(score) {
  */
 function showFieldError(inputId, message) {
   const input = document.getElementById(inputId);
-  if (!input) return;
+  if (!input) {
+    return;
+  }
 
   const container =
-    input.closest(".mb-2, .mb-3, .form-check, .position-relative") ||
-    input.parentElement;
-  const existing = container.querySelector(
-    `.field-error[data-for="${inputId}"]`,
-  );
-  if (existing) existing.remove();
+    input.closest(".mb-2, .mb-3, .form-check, .position-relative") || input.parentElement;
+  const existing = container.querySelector(`.field-error[data-for="${inputId}"]`);
+  if (existing) {
+    existing.remove();
+  }
 
   if (message) {
     input.classList.add("is-invalid");
@@ -84,10 +87,10 @@ function showFieldError(inputId, message) {
  */
 function clearFormErrors(containerId) {
   const container = document.getElementById(containerId);
-  if (!container) return;
-  container
-    .querySelectorAll(".is-invalid")
-    .forEach((el) => el.classList.remove("is-invalid"));
+  if (!container) {
+    return;
+  }
+  container.querySelectorAll(".is-invalid").forEach((el) => el.classList.remove("is-invalid"));
   container.querySelectorAll(".field-error").forEach((el) => el.remove());
 }
 
@@ -101,5 +104,5 @@ export {
   isValidName,
   isValidScore,
   showFieldError,
-  clearFormErrors,
+  clearFormErrors
 };

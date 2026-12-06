@@ -5,10 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Meus Rankings - Rank Your Music</title>
 
-    <link
-      href="../../../node_modules/bootstrap/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
+    <link href="../../../node_modules/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link
       href="../../../node_modules/bootstrap-icons/font/bootstrap-icons.min.css"
       rel="stylesheet"
@@ -29,21 +26,16 @@
     <main class="flex-grow-1 container-xl py-4">
       <!-- Top Header Section -->
       <section class="mb-4">
-        <div
-          class="d-flex flex-column flex-md-row align-items-start justify-content-between gap-3"
-        >
+        <div class="d-flex flex-column flex-md-row align-items-start justify-content-between gap-3">
           <div>
             <span
               class="badge text-uppercase bg-secondary-subtle text-secondary fw-bold px-2 py-1 mb-2"
               style="font-size: 10px; letter-spacing: 0.5px"
               >PAINEL DO CURADOR</span
             >
-            <h1 class="h2 fw-bold text-dark mb-1 text-fluid-lg">
-              Meus Rankings
-            </h1>
+            <h1 class="h2 fw-bold text-dark mb-1 text-fluid-lg">Meus Rankings</h1>
             <p class="text-muted small mb-0">
-              Crie, organize e gerencie suas listas musicais com persistência
-              local no JSON Server.
+              Crie, organize e gerencie suas listas musicais com persistência local no JSON Server.
             </p>
           </div>
 
@@ -72,21 +64,14 @@
         </div>
 
         <!-- Segment Tabs Row -->
-        <div
-          class="d-flex flex-wrap align-items-center gap-2 mt-4"
-          id="visibilityFilterTabs"
-        >
+        <div class="d-flex flex-wrap align-items-center gap-2 mt-4" id="visibilityFilterTabs">
           <button
             type="button"
             class="btn btn-sm rounded-pill px-3 py-1 d-flex align-items-center gap-2 filter-tab-btn active"
             data-filter="all"
           >
             <span>Todos</span>
-            <span
-              class="badge bg-light text-dark rounded-pill px-2"
-              id="countAll"
-              >0</span
-            >
+            <span class="badge bg-light text-dark rounded-pill px-2" id="countAll">0</span>
           </button>
           <button
             type="button"
@@ -94,11 +79,7 @@
             data-filter="public"
           >
             <span>Públicos</span>
-            <span
-              class="badge bg-light text-muted rounded-pill px-2"
-              id="countPublic"
-              >0</span
-            >
+            <span class="badge bg-light text-muted rounded-pill px-2" id="countPublic">0</span>
           </button>
           <button
             type="button"
@@ -107,11 +88,7 @@
           >
             <i class="bi bi-lock-fill small"></i>
             <span>Privados</span>
-            <span
-              class="badge bg-light text-muted rounded-pill px-2"
-              id="countPrivate"
-              >0</span
-            >
+            <span class="badge bg-light text-muted rounded-pill px-2" id="countPrivate">0</span>
           </button>
         </div>
 
@@ -131,9 +108,7 @@
             </div>
           </div>
 
-          <div
-            class="col-12 col-md-auto d-flex align-items-center justify-content-between gap-2"
-          >
+          <div class="col-12 col-md-auto d-flex align-items-center justify-content-between gap-2">
             <div class="d-flex align-items-center gap-2 small text-muted">
               <label for="sortRankingsSelect" class="mb-0">Ordenar por:</label>
               <select
@@ -165,11 +140,7 @@
       <div id="dashboardStatus" class="mb-4 d-none"></div>
 
       <!-- Rankings Grid -->
-      <section
-        id="rankingsGrid"
-        class="css-grid mb-5"
-        aria-label="Lista de rankings"
-      ></section>
+      <section id="rankingsGrid" class="css-grid mb-5" aria-label="Lista de rankings"></section>
 
       <!-- Empty State -->
       <section
@@ -182,12 +153,10 @@
         >
           <i class="bi bi-inbox fs-3"></i>
         </div>
-        <h2 class="h6 fw-bold text-dark mb-1" id="emptyStateTitle">
-          Nenhum ranking encontrado
-        </h2>
+        <h2 class="h6 fw-bold text-dark mb-1" id="emptyStateTitle">Nenhum ranking encontrado</h2>
         <p class="text-muted small mb-4" id="emptyStateText">
-          Você ainda não possui rankings cadastrados nesta visualização. Crie
-          seu primeiro ranking para começar a catalogar suas músicas.
+          Você ainda não possui rankings cadastrados nesta visualização. Crie seu primeiro ranking
+          para começar a catalogar suas músicas.
         </p>
         <button
           type="button"
@@ -211,15 +180,9 @@
     >
       <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content rounded-4 border-0 shadow">
-          <div
-            class="modal-header border-bottom border-light-subtle bg-light rounded-top-4"
-          >
-            <h2
-              class="modal-title fw-bold text-dark fs-6"
-              id="rankingModalLabel"
-            >
-              <i class="bi bi-plus-circle-dotted text-brand me-1"></i> Criar
-              Novo Ranking
+          <div class="modal-header border-bottom border-light-subtle bg-light rounded-top-4">
+            <h2 class="modal-title fw-bold text-dark fs-6" id="rankingModalLabel">
+              <i class="bi bi-plus-circle-dotted text-brand me-1"></i> Criar Novo Ranking
             </h2>
             <button
               type="button"
@@ -228,13 +191,11 @@
               aria-label="Fechar"
             ></button>
           </div>
-          <form id="rankingForm" novalidate>
+          <form id="rankingForm">
             <input type="hidden" id="rankingIdHidden" value="" />
             <div class="modal-body p-4">
               <div class="mb-3">
-                <label
-                  for="rankingName"
-                  class="form-label small fw-semibold text-secondary"
+                <label for="rankingName" class="form-label small fw-semibold text-secondary"
                   >Título do Ranking *</label
                 >
                 <input
@@ -249,32 +210,22 @@
               </div>
 
               <div class="mb-3">
-                <label
-                  for="rankingCategory"
-                  class="form-label small fw-semibold text-secondary"
+                <label for="rankingCategory" class="form-label small fw-semibold text-secondary"
                   >Categoria</label
                 >
-                <select
-                  class="form-select form-select-sm py-2"
-                  id="rankingCategory"
-                >
+                <select class="form-select form-select-sm py-2" id="rankingCategory">
                   <option value="Geral">Geral / Eclético</option>
-                  <option value="Rock & Alternativo">
-                    Rock &amp; Alternativo
-                  </option>
+                  <option value="Rock & Alternativo">Rock &amp; Alternativo</option>
                   <option value="Eletrônica & IDM">Eletrônica &amp; IDM</option>
                   <option value="Pop & R&B">Pop &amp; R&amp;B</option>
                   <option value="Hip-Hop & Rap">Hip-Hop &amp; Rap</option>
-                  <option value="Jazz & Instrumental">
-                    Jazz &amp; Instrumental
-                  </option>
+                  <option value="Jazz & Instrumental">Jazz &amp; Instrumental</option>
                   <option value="MPB & Brasileira">MPB &amp; Brasileira</option>
                 </select>
               </div>
 
               <div class="mb-3">
-                <span
-                  class="form-label d-block small fw-semibold text-secondary"
+                <span class="form-label d-block small fw-semibold text-secondary"
                   >Visibilidade *</span
                 >
                 <div class="d-flex gap-3">
@@ -287,12 +238,7 @@
                       value="public"
                       checked
                     />
-                    <label
-                      class="form-check-label small"
-                      for="visibilityPublic"
-                    >
-                      Público
-                    </label>
+                    <label class="form-check-label small" for="visibilityPublic"> Público </label>
                   </div>
                   <div class="form-check">
                     <input
@@ -302,20 +248,13 @@
                       id="visibilityPrivate"
                       value="private"
                     />
-                    <label
-                      class="form-check-label small"
-                      for="visibilityPrivate"
-                    >
-                      Privado
-                    </label>
+                    <label class="form-check-label small" for="visibilityPrivate"> Privado </label>
                   </div>
                 </div>
               </div>
 
               <div class="mb-0">
-                <label
-                  for="rankingDescription"
-                  class="form-label small fw-semibold text-secondary"
+                <label for="rankingDescription" class="form-label small fw-semibold text-secondary"
                   >Descrição / Critério de Avaliação</label
                 >
                 <textarea
@@ -327,9 +266,7 @@
                 ></textarea>
               </div>
             </div>
-            <div
-              class="modal-footer border-top border-light-subtle bg-light rounded-bottom-4"
-            >
+            <div class="modal-footer border-top border-light-subtle bg-light rounded-bottom-4">
               <button
                 type="button"
                 class="btn btn-outline-secondary btn-sm"
@@ -337,11 +274,7 @@
               >
                 Cancelar
               </button>
-              <button
-                type="submit"
-                class="btn btn-brand btn-sm px-3"
-                id="rankingSubmitBtn"
-              >
+              <button type="submit" class="btn btn-brand btn-sm px-3" id="rankingSubmitBtn">
                 Criar Ranking
               </button>
             </div>
@@ -361,10 +294,7 @@
       >
         <div class="d-flex">
           <div class="toast-body d-flex align-items-center gap-2">
-            <i
-              id="appToastIcon"
-              class="bi bi-check-circle-fill text-success fs-5"
-            ></i>
+            <i id="appToastIcon" class="bi bi-check-circle-fill text-success fs-5"></i>
             <div id="appToastMessage">Operação concluída.</div>
           </div>
           <button

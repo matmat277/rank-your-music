@@ -5,10 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Pesquisar Músicas - Rank Your Music</title>
 
-    <link
-      href="../../../node_modules/bootstrap/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
+    <link href="../../../node_modules/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link
       href="../../../node_modules/bootstrap-icons/font/bootstrap-icons.min.css"
       rel="stylesheet"
@@ -52,19 +49,15 @@
     </div>
 
     <!-- Search Header Section -->
-    <section
-      class="bg-white border-bottom border-light-subtle py-4 px-3 shadow-sm"
-    >
+    <section class="bg-white border-bottom border-light-subtle py-4 px-3 shadow-sm">
       <div class="container-xl">
-        <h1 class="h4 fw-bold text-dark mb-1 text-fluid-md">
-          Pesquisa Musical (MusicBrainz)
-        </h1>
+        <h1 class="h4 fw-bold text-dark mb-1 text-fluid-md">Pesquisa Musical (MusicBrainz)</h1>
         <p class="text-muted small mb-3">
-          Pesquise músicas e lançamentos reais na API pública da MusicBrainz e
-          adicione aos seus rankings.
+          Pesquise músicas e lançamentos reais na API pública da MusicBrainz e adicione aos seus
+          rankings.
         </p>
 
-        <form id="musicSearchForm" novalidate>
+        <form id="musicSearchForm">
           <div class="row g-2 align-items-stretch">
             <div class="col-12 col-md-8 col-lg-9">
               <div class="position-relative">
@@ -102,9 +95,7 @@
             </div>
           </div>
 
-          <div
-            class="d-flex flex-wrap align-items-center gap-3 mt-3 small text-muted"
-          >
+          <div class="d-flex flex-wrap align-items-center gap-3 mt-3 small text-muted">
             <span class="fw-semibold text-dark">Tipo de busca:</span>
             <div class="form-check form-check-inline mb-0">
               <input
@@ -143,14 +134,9 @@
           <div
             class="d-flex align-items-center justify-content-between pb-2 mb-3 border-bottom border-light-subtle"
           >
-            <h2
-              class="small fw-bold text-muted text-uppercase mb-0"
-              style="letter-spacing: 0.5px"
-            >
+            <h2 class="small fw-bold text-muted text-uppercase mb-0" style="letter-spacing: 0.5px">
               Resultados da MusicBrainz
-              <span class="text-brand fw-bolder" id="resultsCountLabel"
-                >(0 itens)</span
-              >
+              <span class="text-brand fw-bolder" id="resultsCountLabel">(0 itens)</span>
             </h2>
           </div>
 
@@ -166,33 +152,22 @@
         <!-- RIGHT COLUMN: Add to Ranking Sidebar -->
         <aside class="col-12 col-lg-5">
           <section class="custom-card overflow-hidden mb-4 border-brand-subtle">
-            <div
-              class="bg-brand text-white p-3 d-flex align-items-center justify-content-between"
-            >
+            <div class="bg-brand text-white p-3 d-flex align-items-center justify-content-between">
               <div class="d-flex align-items-center gap-2">
                 <i class="bi bi-list-ol"></i>
                 <h2 class="h6 fw-bold mb-0 text-white">Adicionar ao Ranking</h2>
               </div>
-              <span
-                class="badge bg-light text-brand fw-semibold"
-                id="selectionBadge"
-              >
+              <span class="badge bg-light text-brand fw-semibold" id="selectionBadge">
                 Nenhum item
               </span>
             </div>
 
-            <form id="addTrackForm" class="p-3 p-sm-4" novalidate>
+            <form id="addTrackForm" class="p-3 p-sm-4">
               <div class="mb-3">
-                <label
-                  for="targetRankingSelect"
-                  class="form-label small fw-semibold text-secondary"
+                <label for="targetRankingSelect" class="form-label small fw-semibold text-secondary"
                   >Ranking de Destino *</label
                 >
-                <select
-                  id="targetRankingSelect"
-                  class="form-select form-select-sm py-2"
-                  required
-                >
+                <select id="targetRankingSelect" class="form-select form-select-sm py-2" required>
                   <option value="">Carregando seus rankings...</option>
                 </select>
               </div>
@@ -206,19 +181,14 @@
                   src="../../../assets/img/default-cover.svg"
                   alt="Prévia da capa"
                   class="album-art-sm flex-shrink-0"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <div class="min-w-0 flex-grow-1">
-                  <h3
-                    id="sidebarAlbumTitle"
-                    class="small fw-bold text-dark text-truncate mb-0"
-                  >
+                  <h3 id="sidebarAlbumTitle" class="small fw-bold text-dark text-truncate mb-0">
                     Selecione uma música nos resultados
                   </h3>
-                  <p
-                    id="sidebarAlbumArtist"
-                    class="text-muted small mb-1"
-                    style="font-size: 11px"
-                  >
+                  <p id="sidebarAlbumArtist" class="text-muted small mb-1" style="font-size: 11px">
                     Clique em "Selecionar" em qualquer resultado à esquerda
                   </p>
                 </div>
@@ -226,17 +196,11 @@
 
               <!-- Rating Input -->
               <div class="mb-3">
-                <div
-                  class="d-flex align-items-center justify-content-between mb-1"
-                >
-                  <label
-                    for="ratingRange"
-                    class="form-label small fw-semibold text-secondary mb-0"
+                <div class="d-flex align-items-center justify-content-between mb-1">
+                  <label for="ratingRange" class="form-label small fw-semibold text-secondary mb-0"
                     >Sua Nota</label
                   >
-                  <span id="ratingDisplay" class="score-badge-sm"
-                    >8.5 / 10.0</span
-                  >
+                  <span id="ratingDisplay" class="score-badge-sm">8.5 / 10.0</span>
                 </div>
                 <input
                   type="range"
@@ -252,15 +216,11 @@
               <!-- Position & Tier -->
               <div class="row g-2 mb-3">
                 <div class="col-6">
-                  <label
-                    for="rankPosition"
-                    class="form-label small fw-semibold text-secondary"
+                  <label for="rankPosition" class="form-label small fw-semibold text-secondary"
                     >Posição na Lista *</label
                   >
                   <div class="input-group input-group-sm">
-                    <span class="input-group-text bg-light text-muted fw-bold"
-                      >#</span
-                    >
+                    <span class="input-group-text bg-light text-muted fw-bold">#</span>
                     <input
                       type="number"
                       id="rankPosition"
@@ -273,16 +233,12 @@
                   </div>
                 </div>
                 <div class="col-6">
-                  <label
-                    for="tierSelect"
-                    class="form-label small fw-semibold text-secondary"
+                  <label for="tierSelect" class="form-label small fw-semibold text-secondary"
                     >Classificação</label
                   >
                   <select id="tierSelect" class="form-select form-select-sm">
                     <option value="S - Lendário">S - Lendário</option>
-                    <option value="A - Essencial" selected>
-                      A - Essencial
-                    </option>
+                    <option value="A - Essencial" selected>A - Essencial</option>
                     <option value="B - Excelente">B - Excelente</option>
                     <option value="C - Notável">C - Notável</option>
                     <option value="D - Regular">D - Regular</option>
@@ -291,23 +247,14 @@
               </div>
 
               <div class="form-check mb-3">
-                <input
-                  class="form-check-input"
-                  type="checkbox"
-                  id="featuredTrackCheck"
-                />
-                <label
-                  class="form-check-label small text-secondary"
-                  for="featuredTrackCheck"
-                >
+                <input class="form-check-input" type="checkbox" id="featuredTrackCheck" />
+                <label class="form-check-label small text-secondary" for="featuredTrackCheck">
                   Destacar como faixa favorita deste ranking
                 </label>
               </div>
 
               <div class="mb-3">
-                <label
-                  for="reviewNotes"
-                  class="form-label small fw-semibold text-secondary"
+                <label for="reviewNotes" class="form-label small fw-semibold text-secondary"
                   >Anotações (Opcional)</label
                 >
                 <textarea
@@ -345,13 +292,8 @@
             <div
               class="d-flex align-items-center justify-content-between pb-2 border-bottom border-light-subtle mb-2"
             >
-              <h3 class="h6 fw-bold text-dark mb-0" id="queueTitle">
-                Fila do Ranking
-              </h3>
-              <span
-                class="badge bg-brand-soft text-brand fw-semibold"
-                id="queueCountBadge"
-              >
+              <h3 class="h6 fw-bold text-dark mb-0" id="queueTitle">Fila do Ranking</h3>
+              <span class="badge bg-brand-soft text-brand fw-semibold" id="queueCountBadge">
                 0 faixas
               </span>
             </div>
@@ -389,10 +331,7 @@
       >
         <div class="d-flex">
           <div class="toast-body d-flex align-items-center gap-2">
-            <i
-              id="appToastIcon"
-              class="bi bi-check-circle-fill text-success fs-5"
-            ></i>
+            <i id="appToastIcon" class="bi bi-check-circle-fill text-success fs-5"></i>
             <div id="appToastMessage">Música adicionada ao ranking!</div>
           </div>
           <button

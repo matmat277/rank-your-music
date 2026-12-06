@@ -11,21 +11,22 @@ import {
   updateRanking,
   deleteRanking,
   updateTrack,
-  removeTrack,
+  removeTrack
 } from "../../service/api.js";
+import { getCoverArtSrcset } from "../../service/music-service.js";
 import { getActiveRankingId, saveActiveRankingId } from "../../util/storage.js";
 import {
   isValidName,
   isValidScore,
   showFieldError,
-  clearFormErrors,
+  clearFormErrors
 } from "../../util/validations.js";
 import {
   DEFAULT_COVER_PATH,
   escapeHtml,
   formatDateShort,
   loadSharedLayout,
-  showAppToast,
+  showAppToast
 } from "../../index.js";
 
 const $ = window.jQuery;
@@ -38,7 +39,9 @@ let tracks = [];
 function resolveRankingId() {
   const urlParams = new URLSearchParams(window.location.search);
   const fromUrl = urlParams.get("id");
-  if (fromUrl) return fromUrl;
+  if (fromUrl) {
+    return fromUrl;
+  }
   return getActiveRankingId();
 }
 
@@ -49,12 +52,14 @@ function showDetailError(message) {
       `<div class="alert alert-danger d-flex align-items-center justify-content-between gap-2 mb-0 small">
         <span><i class="bi bi-exclamation-triangle-fill me-2"></i>${escapeHtml(message)}</span>
         <a href="../dashboard/index.html" class="btn btn-sm btn-outline-danger">Voltar ao Dashboard</a>
-      </div>`,
+      </div>`
     );
 }
 
 async function loadRankingDetails() {
-  if (!currentUser) return;
+  if (!currentUser) {
+    return;
+  }
 
   rankingId = resolveRankingId();
   if (!rankingId) {
@@ -65,7 +70,7 @@ async function loadRankingDetails() {
   try {
     const [ranking, rankingTracks] = await Promise.all([
       getRankingById(rankingId),
-      getTracksByRanking(rankingId),
+      getTracksByRanking(rankingId)
     ]);
 
     if (!ranking) {
@@ -91,7 +96,9 @@ async function loadRankingDetails() {
 }
 
 function renderRankingHero() {
-  if (!currentRanking) return;
+  if (!currentRanking) {
+    return;
+  }
 
   const isPublic = currentRanking.visibility === "public";
   const $visBadge = $("#rankingVisibilityBadge");
@@ -99,16 +106,14 @@ function renderRankingHero() {
     $visBadge
       .attr(
         "class",
-        "badge bg-success-subtle text-success border border-success-subtle rounded-pill py-1 px-2 d-inline-flex align-items-center gap-1 small",
+        "badge bg-success-subtle text-success border border-success-subtle rounded-pill py-1 px-2 d-inline-flex align-items-center gap-1 small"
       )
-      .html(
-        '<span class="p-1 bg-success rounded-circle"></span> Ranking Público',
-      );
+      .html('<span class="p-1 bg-success rounded-circle"></span> Ranking Público');
   } else {
     $visBadge
       .attr(
         "class",
-        "badge bg-secondary-subtle text-secondary border border-secondary-subtle rounded-pill py-1 px-2 d-inline-flex align-items-center gap-1 small",
+        "badge bg-secondary-subtle text-secondary border border-secondary-subtle rounded-pill py-1 px-2 d-inline-flex align-items-center gap-1 small"
       )
       .html('<i class="bi bi-lock-fill"></i> Ranking Privado');
   }
@@ -117,16 +122,15 @@ function renderRankingHero() {
   $("#rankingTitle").text(currentRanking.name);
   $("#rankingCategoryBadge").text(currentRanking.category || "Geral");
   $("#rankingUpdatedText").text(
-    `Atualizado em ${formatDateShort(currentRanking.updatedAt || currentRanking.createdAt)}`,
+    `Atualizado em ${formatDateShort(currentRanking.updatedAt || currentRanking.createdAt)}`
   );
   $("#rankingOwnerName").text(currentUser.name);
   $("#rankingDescriptionText").text(
-    currentRanking.description ||
-      "Nenhuma descrição informada para este ranking.",
+    currentRanking.description || "Nenhuma descrição informada para este ranking."
   );
   $("#addTrackHeroBtn").attr(
     "href",
-    `../search/index.html?rankingId=${encodeURIComponent(currentRanking.id)}`,
+    `../search/index.html?rankingId=${encodeURIComponent(currentRanking.id)}`
   );
 }
 
@@ -172,9 +176,15 @@ function renderTracksAndStats() {
     sorted.forEach((track, idx) => {
       const displayPos = String(track.position || idx + 1).padStart(2, "0");
       const meta = [track.artist];
-      if (track.album) meta.push(track.album);
-      if (track.year) meta.push(String(track.year));
-      if (track.label) meta.push(track.label);
+      if (track.album) {
+        meta.push(track.album);
+      }
+      if (track.year) {
+        meta.push(String(track.year));
+      }
+      if (track.label) {
+        meta.push(track.label);
+      }
 
       const badgeText = track.tier || track.genre || "Classificada";
       const featuredClass = track.featured ? "featured" : "";
@@ -186,8 +196,11 @@ function renderTracksAndStats() {
             <span class="track-rank-number ${track.featured ? "text-brand" : ""}">${displayPos}</span>
             <img
               src="${escapeHtml(coverSrc)}"
+              srcset="${getCoverArtSrcset(track.albumArt)}"
               alt="${escapeHtml(track.title)}"
               class="album-art-md flex-shrink-0"
+              loading="lazy"
+              decoding="async"
               onerror="this.onerror=null;this.src='${DEFAULT_COVER_PATH}'"
             />
             <div class="min-w-0">
@@ -243,12 +256,8 @@ function renderTracksAndStats() {
         </article>
       `);
 
-      $item
-        .find(".edit-track-btn")
-        .on("click", () => openEditTrackModal(track));
-      $item
-        .find(".remove-track-btn")
-        .on("click", () => handleRemoveTrack(track));
+      $item.find(".edit-track-btn").on("click", () => openEditTrackModal(track));
+      $item.find(".remove-track-btn").on("click", () => handleRemoveTrack(track));
 
       $container.append($item);
     });
@@ -269,9 +278,7 @@ function updateAnalytics() {
     $("#statMedianScore").text("—");
     $("#statPeakRange").text("Sem dados");
     $("#scoreDistributionBars .chart-bar").css("height", "5%");
-    $("#tierBreakdownContainer").text(
-      "Adicione faixas para visualizar a composição.",
-    );
+    $("#tierBreakdownContainer").text("Adicione faixas para visualizar a composição.");
     return;
   }
 
@@ -290,7 +297,7 @@ function updateAnalytics() {
     scored.filter((s) => s < 7.0).length,
     scored.filter((s) => s >= 7.0 && s < 8.0).length,
     scored.filter((s) => s >= 8.0 && s < 9.0).length,
-    scored.filter((s) => s >= 9.0).length,
+    scored.filter((s) => s >= 9.0).length
   ];
   const labels = ["< 7.0", "7.0–7.9", "8.0–8.9", "9.0–10"];
   const maxBucket = Math.max(...buckets, 1);
@@ -298,9 +305,7 @@ function updateAnalytics() {
   const bars = $("#scoreDistributionBars .chart-bar");
   buckets.forEach((count, i) => {
     const heightPct = Math.max(8, Math.round((count / maxBucket) * 100));
-    $(bars[i])
-      .css("height", `${heightPct}%`)
-      .attr("title", `${labels[i]}: ${count} faixa(s)`);
+    $(bars[i]).css("height", `${heightPct}%`).attr("title", `${labels[i]}: ${count} faixa(s)`);
   });
 
   const peakIdx = buckets.indexOf(Math.max(...buckets));
@@ -331,18 +336,18 @@ function updateAnalytics() {
 }
 
 function openEditRankingModal() {
-  if (!currentRanking) return;
+  if (!currentRanking) {
+    return;
+  }
   clearFormErrors("editRankingForm");
   $("#editRankingName").val(currentRanking.name || "");
   $("#editRankingCategory").val(currentRanking.category || "Geral");
   $(
-    `input[name="editRankingVisibility"][value="${currentRanking.visibility === "private" ? "private" : "public"}"]`,
+    `input[name="editRankingVisibility"][value="${currentRanking.visibility === "private" ? "private" : "public"}"]`
   ).prop("checked", true);
   $("#editRankingDescription").val(currentRanking.description || "");
 
-  window.bootstrap.Modal.getOrCreateInstance(
-    document.getElementById("editRankingModal"),
-  ).show();
+  window.bootstrap.Modal.getOrCreateInstance(document.getElementById("editRankingModal")).show();
 }
 
 async function handleEditRankingSubmit(event) {
@@ -351,15 +356,11 @@ async function handleEditRankingSubmit(event) {
 
   const name = ($("#editRankingName").val() || "").trim();
   const category = $("#editRankingCategory").val() || "Geral";
-  const visibility =
-    $('input[name="editRankingVisibility"]:checked').val() || "public";
+  const visibility = $('input[name="editRankingVisibility"]:checked').val() || "public";
   const description = ($("#editRankingDescription").val() || "").trim();
 
   if (!isValidName(name)) {
-    showFieldError(
-      "editRankingName",
-      "O título deve ter entre 2 e 100 caracteres.",
-    );
+    showFieldError("editRankingName", "O título deve ter entre 2 e 100 caracteres.");
     return;
   }
 
@@ -368,28 +369,27 @@ async function handleEditRankingSubmit(event) {
       name,
       category,
       visibility,
-      description,
+      description
     });
     renderRankingHero();
-    window.bootstrap.Modal.getInstance(
-      document.getElementById("editRankingModal"),
-    )?.hide();
+    window.bootstrap.Modal.getInstance(document.getElementById("editRankingModal"))?.hide();
     showAppToast("Ranking atualizado com sucesso.");
   } catch (error) {
     console.error("Erro ao atualizar ranking:", error);
-    showFieldError(
-      "editRankingName",
-      error.message || "Erro ao atualizar ranking.",
-    );
+    showFieldError("editRankingName", error.message || "Erro ao atualizar ranking.");
   }
 }
 
 async function handleDeleteCurrentRanking() {
-  if (!currentRanking) return;
+  if (!currentRanking) {
+    return;
+  }
   const confirmed = window.confirm(
-    `Deseja realmente excluir o ranking "${currentRanking.name}" e todas as suas músicas?`,
+    `Deseja realmente excluir o ranking "${currentRanking.name}" e todas as suas músicas?`
   );
-  if (!confirmed) return;
+  if (!confirmed) {
+    return;
+  }
 
   try {
     await deleteRanking(currentRanking.id);
@@ -397,10 +397,7 @@ async function handleDeleteCurrentRanking() {
     window.location.href = "../dashboard/index.html";
   } catch (error) {
     console.error("Erro ao excluir ranking:", error);
-    showAppToast(
-      error.message || "Não foi possível excluir o ranking.",
-      "danger",
-    );
+    showAppToast(error.message || "Não foi possível excluir o ranking.", "danger");
   }
 }
 
@@ -414,9 +411,7 @@ function openEditTrackModal(track) {
   $("#editTrackFeatured").prop("checked", Boolean(track.featured));
   $("#editTrackNotes").val(track.notes || "");
 
-  window.bootstrap.Modal.getOrCreateInstance(
-    document.getElementById("editTrackModal"),
-  ).show();
+  window.bootstrap.Modal.getOrCreateInstance(document.getElementById("editTrackModal")).show();
 }
 
 async function handleEditTrackSubmit(event) {
@@ -446,15 +441,11 @@ async function handleEditTrackSubmit(event) {
       score: Number(score.toFixed(1)),
       tier,
       featured,
-      notes,
+      notes
     });
-    tracks = tracks.map((t) =>
-      String(t.id) === String(trackId) ? updated : t,
-    );
+    tracks = tracks.map((t) => (String(t.id) === String(trackId) ? updated : t));
     renderTracksAndStats();
-    window.bootstrap.Modal.getInstance(
-      document.getElementById("editTrackModal"),
-    )?.hide();
+    window.bootstrap.Modal.getInstance(document.getElementById("editTrackModal"))?.hide();
     showAppToast("Faixa atualizada com sucesso.");
   } catch (error) {
     console.error("Erro ao atualizar faixa:", error);
@@ -464,9 +455,11 @@ async function handleEditTrackSubmit(event) {
 
 async function handleRemoveTrack(track) {
   const confirmed = window.confirm(
-    `Deseja realmente remover a música "${track.title}" deste ranking?`,
+    `Deseja realmente remover a música "${track.title}" deste ranking?`
   );
-  if (!confirmed) return;
+  if (!confirmed) {
+    return;
+  }
 
   try {
     await removeTrack(track.id);
@@ -475,10 +468,7 @@ async function handleRemoveTrack(track) {
     showAppToast(`"${track.title}" removida do ranking.`);
   } catch (error) {
     console.error("Erro ao remover faixa:", error);
-    showAppToast(
-      error.message || "Não foi possível remover a música.",
-      "danger",
-    );
+    showAppToast(error.message || "Não foi possível remover a música.", "danger");
   }
 }
 
@@ -488,16 +478,7 @@ function handleExportCsv() {
     return;
   }
 
-  const header = [
-    "Posicao",
-    "Titulo",
-    "Artista",
-    "Album",
-    "Ano",
-    "Nota",
-    "Tier",
-    "Notas",
-  ];
+  const header = ["Posicao", "Titulo", "Artista", "Album", "Ano", "Nota", "Tier", "Notas"];
   const rows = getSortedTracks().map((t, i) =>
     [
       t.position || i + 1,
@@ -507,19 +488,17 @@ function handleExportCsv() {
       t.year || "",
       t.score || "",
       t.tier || "",
-      t.notes || "",
+      t.notes || ""
     ]
       .map((cell) => `"${String(cell).replace(/"/g, '""')}"`)
-      .join(","),
+      .join(",")
   );
 
   const csvContent = [header.join(","), ...rows].join("\n");
   const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
-  const safeName = (currentRanking.name || "ranking")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-");
+  const safeName = (currentRanking.name || "ranking").toLowerCase().replace(/[^a-z0-9]+/g, "-");
   link.href = url;
   link.download = `${safeName}.csv`;
   document.body.appendChild(link);
@@ -529,7 +508,9 @@ function handleExportCsv() {
 }
 
 $(async function () {
-  if (!currentUser) return;
+  if (!currentUser) {
+    return;
+  }
 
   await loadSharedLayout();
   await loadRankingDetails();

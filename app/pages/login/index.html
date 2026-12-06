@@ -5,10 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Rank Your Music - Autenticação</title>
 
-    <link
-      href="../../../node_modules/bootstrap/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
+    <link href="../../../node_modules/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link
       href="../../../node_modules/bootstrap-icons/font/bootstrap-icons.min.css"
       rel="stylesheet"
@@ -24,17 +21,10 @@
   </head>
 
   <body class="d-flex flex-column min-vh-100 bg-light">
-    <header
-      class="w-100 bg-white border-bottom border-light-subtle py-3 px-4 px-md-5"
-    >
-      <div
-        class="container-fluid d-flex align-items-center justify-content-between"
-      >
+    <header class="w-100 bg-white border-bottom border-light-subtle py-3 px-4 px-md-5">
+      <div class="container-fluid d-flex align-items-center justify-content-between">
         <div class="d-flex align-items-center gap-4">
-          <a
-            href="index.html"
-            class="d-flex align-items-center gap-2 text-decoration-none"
-          >
+          <a href="index.html" class="d-flex align-items-center gap-2 text-decoration-none">
             <div class="navbar-brand-logo">
               <i class="bi bi-disc-fill"></i>
             </div>
@@ -51,8 +41,7 @@
           <p
             class="d-none d-md-block ps-4 border-start border-secondary-subtle text-muted small mb-0"
           >
-            Organize, avalie e classifique suas músicas favoritas com
-            persistência local.
+            Organize, avalie e classifique suas músicas favoritas com persistência local.
           </p>
         </div>
 
@@ -64,17 +53,10 @@
       </div>
     </header>
 
-    <main
-      class="flex-grow-1 d-flex align-items-center justify-content-center px-3 py-5"
-    >
-      <section
-        class="w-100 auth-card bg-white p-4 p-sm-5"
-        aria-labelledby="titulo-acesso"
-      >
+    <main class="flex-grow-1 d-flex align-items-center justify-content-center px-3 py-5">
+      <section class="w-100 auth-card bg-white p-4 p-sm-5" aria-labelledby="titulo-acesso">
         <div class="text-center mb-4">
-          <h1 class="h4 fw-bold text-dark mb-1" id="titulo-acesso">
-            Acesse sua coleção
-          </h1>
+          <h1 class="h4 fw-bold text-dark mb-1" id="titulo-acesso">Acesse sua coleção</h1>
           <p class="text-muted small mb-0">
             Entre ou crie uma conta para gerenciar seus rankings musicais.
           </p>
@@ -119,14 +101,11 @@
           class="alert alert-light border border-brand-subtle d-flex align-items-start gap-2 py-2 px-3 small rounded-3 mb-3"
           role="note"
         >
-          <i
-            class="bi bi-info-circle-fill text-brand fs-6 flex-shrink-0 mt-1"
-          ></i>
+          <i class="bi bi-info-circle-fill text-brand fs-6 flex-shrink-0 mt-1"></i>
           <div class="text-secondary mb-0" style="font-size: 12px">
             <strong>Ambiente acadêmico local:</strong> A autenticação consulta o
-            <code>db.json</code> via JSON Server (não indicada para produção).
-            Conta demo: <code>julian.reydelmusica@server.com</code> /
-            <code>secretPass1234#</code>.
+            <code>db.json</code> via JSON Server (não indicada para produção). Conta demo:
+            <code>julian.reydelmusica@server.com</code> / <code>secretPass1234#</code>.
           </div>
         </div>
 
@@ -138,11 +117,9 @@
             role="tabpanel"
             aria-labelledby="login-tab"
           >
-            <form id="loginForm" novalidate>
+            <form id="loginForm">
               <div class="mb-3">
-                <label
-                  for="login-username"
-                  class="form-label small fw-semibold text-secondary"
+                <label for="login-username" class="form-label small fw-semibold text-secondary"
                   >E-mail</label
                 >
                 <div class="input-group">
@@ -161,9 +138,7 @@
               </div>
 
               <div class="mb-3">
-                <label
-                  for="login-password"
-                  class="form-label small fw-semibold text-secondary"
+                <label for="login-password" class="form-label small fw-semibold text-secondary"
                   >Senha</label
                 >
                 <div class="input-group">
@@ -188,16 +163,8 @@
               </div>
 
               <div class="form-check mb-3">
-                <input
-                  class="form-check-input"
-                  type="checkbox"
-                  id="rememberMe"
-                  checked
-                />
-                <label
-                  class="form-check-label small text-muted"
-                  for="rememberMe"
-                >
+                <input class="form-check-input" type="checkbox" id="rememberMe" checked />
+                <label class="form-check-label small text-muted" for="rememberMe">
                   Manter sessão conectada neste navegador
                 </label>
               </div>
@@ -219,11 +186,9 @@
             role="tabpanel"
             aria-labelledby="register-tab"
           >
-            <form id="registerForm" novalidate>
+            <form id="registerForm">
               <div class="mb-2">
-                <label
-                  for="reg-name"
-                  class="form-label small fw-semibold text-secondary"
+                <label for="reg-name" class="form-label small fw-semibold text-secondary"
                   >Nome Completo *</label
                 >
                 <input
@@ -238,9 +203,7 @@
               </div>
 
               <div class="mb-2">
-                <label
-                  for="reg-email"
-                  class="form-label small fw-semibold text-secondary"
+                <label for="reg-email" class="form-label small fw-semibold text-secondary"
                   >E-mail *</label
                 >
                 <input
@@ -254,9 +217,7 @@
               </div>
 
               <div class="mb-2">
-                <label
-                  for="reg-phone"
-                  class="form-label small fw-semibold text-secondary"
+                <label for="reg-phone" class="form-label small fw-semibold text-secondary"
                   >Telefone (opcional)</label
                 >
                 <input
@@ -269,9 +230,7 @@
               </div>
 
               <div class="mb-2">
-                <label
-                  for="reg-password"
-                  class="form-label small fw-semibold text-secondary"
+                <label for="reg-password" class="form-label small fw-semibold text-secondary"
                   >Senha *</label
                 >
                 <input
@@ -285,17 +244,8 @@
               </div>
 
               <div class="form-check mb-3">
-                <input
-                  class="form-check-input"
-                  type="checkbox"
-                  id="acceptTerms"
-                  required
-                  checked
-                />
-                <label
-                  class="form-check-label small text-muted"
-                  for="acceptTerms"
-                >
+                <input class="form-check-input" type="checkbox" id="acceptTerms" required checked />
+                <label class="form-check-label small text-muted" for="acceptTerms">
                   Concordo com os termos acadêmicos de demonstração local.
                 </label>
               </div>
@@ -320,10 +270,7 @@
         <div class="d-flex align-items-center gap-2">
           <span class="fw-bold text-dark">Rank Your Music</span>
           <span>•</span>
-          <span
-            >&copy; 2026 Rank Your Music. Projeto acadêmico de listagem
-            musical.</span
-          >
+          <span>&copy; 2026 Rank Your Music. Projeto acadêmico de listagem musical.</span>
         </div>
         <div class="text-muted small">JSON Server local • MusicBrainz API</div>
       </div>

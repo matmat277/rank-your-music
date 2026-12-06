@@ -11,7 +11,7 @@ export const DEFAULT_COVER_PATH = "../../../assets/img/default-cover.svg";
  */
 export function escapeHtml(text) {
   const div = document.createElement("div");
-  div.textContent = text == null ? "" : String(text);
+  div.textContent = text === null ? "" : String(text);
   return div.innerHTML;
 }
 
@@ -19,13 +19,17 @@ export function escapeHtml(text) {
  * Formata uma data ISO para leitura amigável em pt-BR.
  */
 export function formatDateShort(isoString) {
-  if (!isoString) return "Data não informada";
+  if (!isoString) {
+    return "Data não informada";
+  }
   const date = new Date(isoString);
-  if (Number.isNaN(date.getTime())) return "Data não informada";
+  if (Number.isNaN(date.getTime())) {
+    return "Data não informada";
+  }
   return date.toLocaleDateString("pt-BR", {
     day: "2-digit",
     month: "short",
-    year: "numeric",
+    year: "numeric"
   });
 }
 
@@ -36,7 +40,9 @@ function getInitials(name) {
   const parts = String(name || "U")
     .trim()
     .split(/\s+/);
-  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  if (parts.length === 1) {
+    return parts[0].slice(0, 2).toUpperCase();
+  }
   return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 }
 
@@ -45,7 +51,9 @@ function getInitials(name) {
  */
 export function hydrateUserHeader() {
   const user = getCurrentUser();
-  if (!user) return;
+  if (!user) {
+    return;
+  }
 
   const initials = getInitials(user.name);
   document.querySelectorAll("[data-user-initials]").forEach((el) => {
@@ -84,7 +92,7 @@ export async function loadSharedLayout(activeNav = "") {
           .then((r) => (r.ok ? r.text() : ""))
           .then((html) => {
             headerSlot.innerHTML = html;
-          }),
+          })
       );
     }
     if (footerSlot) {
@@ -93,7 +101,7 @@ export async function loadSharedLayout(activeNav = "") {
           .then((r) => (r.ok ? r.text() : ""))
           .then((html) => {
             footerSlot.innerHTML = html;
-          }),
+          })
       );
     }
 
@@ -138,7 +146,7 @@ export function showAppToast(message, variant = "success") {
   }
 
   const toast = window.bootstrap.Toast.getOrCreateInstance(toastEl, {
-    delay: 3500,
+    delay: 3500
   });
   toast.show();
 }

@@ -10,25 +10,18 @@ import {
   getTracksByRanking,
   createRanking,
   updateRanking,
-  deleteRanking,
+  deleteRanking
 } from "../../service/api.js";
+import { getCoverArtSrcset } from "../../service/music-service.js";
 import { createRankingModel } from "../../model/ranking.js";
-import {
-  saveActiveRankingId,
-  savePreference,
-  getPreferences,
-} from "../../util/storage.js";
-import {
-  isValidName,
-  showFieldError,
-  clearFormErrors,
-} from "../../util/validations.js";
+import { saveActiveRankingId, savePreference, getPreferences } from "../../util/storage.js";
+import { isValidName, showFieldError, clearFormErrors } from "../../util/validations.js";
 import {
   DEFAULT_COVER_PATH,
   escapeHtml,
   formatDateShort,
   loadSharedLayout,
-  showAppToast,
+  showAppToast
 } from "../../index.js";
 
 const $ = window.jQuery;
@@ -38,17 +31,17 @@ let allRankings = [];
 let activeVisibilityFilter = "all";
 
 function getSelectedVisibility() {
-  const checked = document.querySelector(
-    'input[name="rankingVisibility"]:checked',
-  );
+  const checked = document.querySelector('input[name="rankingVisibility"]:checked');
   return checked ? checked.value : "public";
 }
 
 function setSelectedVisibility(value) {
   const target = document.querySelector(
-    `input[name="rankingVisibility"][value="${value === "private" ? "private" : "public"}"]`,
+    `input[name="rankingVisibility"][value="${value === "private" ? "private" : "public"}"]`
   );
-  if (target) target.checked = true;
+  if (target) {
+    target.checked = true;
+  }
 }
 
 function setStatusBanner(html, isError = false) {
@@ -60,7 +53,7 @@ function setStatusBanner(html, isError = false) {
   $status
     .removeClass("d-none")
     .html(
-      `<div class="alert ${isError ? "alert-danger" : "alert-light border"} d-flex align-items-center justify-content-between gap-2 mb-0 small">${html}</div>`,
+      `<div class="alert ${isError ? "alert-danger" : "alert-light border"} d-flex align-items-center justify-content-between gap-2 mb-0 small">${html}</div>`
     );
 }
 
@@ -68,11 +61,13 @@ function setStatusBanner(html, isError = false) {
  * Carrega os rankings do usuário e as faixas vinculadas para estatísticas reais.
  */
 async function loadDashboardData() {
-  if (!currentUser) return;
+  if (!currentUser) {
+    return;
+  }
 
   setStatusBanner(
     '<div class="d-flex align-items-center gap-2"><span class="spinner-border spinner-border-sm text-brand"></span><span>Carregando seus rankings do JSON Server...</span></div>',
-    false,
+    false
   );
   $("#rankingsGrid").empty();
   $("#emptyRankingsState").addClass("d-none");
@@ -83,16 +78,13 @@ async function loadDashboardData() {
     const enriched = await Promise.all(
       userRankings.map(async (ranking) => {
         const tracks = await getTracksByRanking(ranking.id);
-        const scoredTracks = tracks.filter((t) =>
-          Number.isFinite(Number(t.score)),
-        );
+        const scoredTracks = tracks.filter((t) => Number.isFinite(Number(t.score)));
         const avgScore =
           scoredTracks.length > 0
             ? Number(
                 (
-                  scoredTracks.reduce((sum, t) => sum + Number(t.score), 0) /
-                  scoredTracks.length
-                ).toFixed(1),
+                  scoredTracks.reduce((sum, t) => sum + Number(t.score), 0) / scoredTracks.length
+                ).toFixed(1)
               )
             : null;
 
@@ -100,9 +92,9 @@ async function loadDashboardData() {
           ...ranking,
           tracks,
           trackCount: tracks.length,
-          avgScore,
+          avgScore
         };
-      }),
+      })
     );
 
     allRankings = enriched;
@@ -114,7 +106,7 @@ async function loadDashboardData() {
     setStatusBanner(
       `<span><i class="bi bi-exclamation-triangle-fill me-2"></i>${escapeHtml(error.message)}</span>
        <button type="button" class="btn btn-sm btn-outline-danger" id="retryDashboardBtn">Tentar novamente</button>`,
-      true,
+      true
     );
     $("#retryDashboardBtn").on("click", loadDashboardData);
   }
@@ -122,21 +114,15 @@ async function loadDashboardData() {
 
 function updateSummaryMetrics() {
   const totalRankings = allRankings.length;
-  const publicCount = allRankings.filter(
-    (r) => r.visibility === "public",
-  ).length;
-  const privateCount = allRankings.filter(
-    (r) => r.visibility === "private",
-  ).length;
+  const publicCount = allRankings.filter((r) => r.visibility === "public").length;
+  const privateCount = allRankings.filter((r) => r.visibility === "private").length;
 
   const allTracks = allRankings.flatMap((r) => r.tracks || []);
   const totalTracks = allTracks.length;
   const scored = allTracks.filter((t) => Number.isFinite(Number(t.score)));
   const globalAvg =
     scored.length > 0
-      ? (
-          scored.reduce((sum, t) => sum + Number(t.score), 0) / scored.length
-        ).toFixed(1)
+      ? (scored.reduce((sum, t) => sum + Number(t.score), 0) / scored.length).toFixed(1)
       : "—";
 
   $("#metricTotalRankings").text(totalRankings);
@@ -149,19 +135,16 @@ function updateSummaryMetrics() {
 }
 
 function applyFiltersAndRender() {
-  const searchTerm = ($("#filterRankingsInput").val() || "")
-    .trim()
-    .toLowerCase();
+  const searchTerm = ($("#filterRankingsInput").val() || "").trim().toLowerCase();
   const sortBy = $("#sortRankingsSelect").val() || "updated";
 
   let filtered = allRankings.filter((r) => {
-    if (
-      activeVisibilityFilter !== "all" &&
-      r.visibility !== activeVisibilityFilter
-    ) {
+    if (activeVisibilityFilter !== "all" && r.visibility !== activeVisibilityFilter) {
       return false;
     }
-    if (!searchTerm) return true;
+    if (!searchTerm) {
+      return true;
+    }
     return (
       (r.name || "").toLowerCase().includes(searchTerm) ||
       (r.description || "").toLowerCase().includes(searchTerm) ||
@@ -179,10 +162,7 @@ function applyFiltersAndRender() {
     if (sortBy === "score") {
       return (b.avgScore ?? -1) - (a.avgScore ?? -1);
     }
-    return (
-      new Date(b.updatedAt || b.createdAt || 0) -
-      new Date(a.updatedAt || a.createdAt || 0)
-    );
+    return new Date(b.updatedAt || b.createdAt || 0) - new Date(a.updatedAt || a.createdAt || 0);
   });
 
   renderRankings(filtered);
@@ -209,8 +189,7 @@ function renderRankings(list) {
       : "bg-secondary-subtle text-secondary border border-secondary-subtle";
     const dotClass = isPublic ? "bg-success" : "bg-secondary";
     const visibilityText = isPublic ? "Público" : "Privado";
-    const avgDisplay =
-      ranking.avgScore !== null ? ranking.avgScore.toFixed(1) : "—";
+    const avgDisplay = ranking.avgScore !== null ? ranking.avgScore.toFixed(1) : "—";
     const detailUrl = `../ranking-detail/index.html?id=${encodeURIComponent(ranking.id)}`;
     const searchUrl = `../search/index.html?rankingId=${encodeURIComponent(ranking.id)}`;
 
@@ -218,13 +197,13 @@ function renderRankings(list) {
       .slice(0, 4)
       .map(
         (t) =>
-          `<img src="${escapeHtml(t.albumArt || DEFAULT_COVER_PATH)}" alt="${escapeHtml(t.title)}" class="album-art-sm" onerror="this.onerror=null;this.src='${DEFAULT_COVER_PATH}'" />`,
+          `<img src="${escapeHtml(t.albumArt || DEFAULT_COVER_PATH)}" srcset="${getCoverArtSrcset(t.albumArt)}" alt="${escapeHtml(t.title)}" class="album-art-sm" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${DEFAULT_COVER_PATH}'" />`
       )
       .join("");
 
     const thumbsHtml =
       covers ||
-      `<span class="dashboard-empty-thumb" title="Sem faixas ainda"><i class="bi bi-music-note-beamed"></i></span>`;
+      '<span class="dashboard-empty-thumb" title="Sem faixas ainda"><i class="bi bi-music-note-beamed"></i></span>';
 
     const $card = $(`
       <article class="ranking-card h-100 d-flex flex-column justify-content-between">
@@ -299,9 +278,7 @@ function renderRankings(list) {
     });
 
     $card.find(".edit-ranking-btn").on("click", () => openEditModal(ranking));
-    $card
-      .find(".delete-ranking-btn")
-      .on("click", () => handleDeleteRanking(ranking));
+    $card.find(".delete-ranking-btn").on("click", () => handleDeleteRanking(ranking));
 
     $grid.append($card);
   });
@@ -315,7 +292,7 @@ function resetModalForCreate() {
   $("#rankingCategory").val("Geral");
   setSelectedVisibility("public");
   $("#rankingModalLabel").html(
-    '<i class="bi bi-plus-circle-dotted text-brand me-1"></i> Criar Novo Ranking',
+    '<i class="bi bi-plus-circle-dotted text-brand me-1"></i> Criar Novo Ranking'
   );
   $("#rankingSubmitBtn").text("Criar Ranking");
 }
@@ -329,13 +306,11 @@ function openEditModal(ranking) {
   setSelectedVisibility(ranking.visibility || "public");
   $("#rankingDescription").val(ranking.description || "");
   $("#rankingModalLabel").html(
-    '<i class="bi bi-pencil-square text-brand me-1"></i> Editar Ranking',
+    '<i class="bi bi-pencil-square text-brand me-1"></i> Editar Ranking'
   );
   $("#rankingSubmitBtn").text("Salvar Alterações");
 
-  const modal = window.bootstrap.Modal.getOrCreateInstance(
-    document.getElementById("rankingModal"),
-  );
+  const modal = window.bootstrap.Modal.getOrCreateInstance(document.getElementById("rankingModal"));
   modal.show();
 }
 
@@ -350,10 +325,7 @@ async function handleSaveRanking(event) {
   const description = ($("#rankingDescription").val() || "").trim();
 
   if (!isValidName(name)) {
-    showFieldError(
-      "rankingName",
-      "O título do ranking deve ter entre 2 e 100 caracteres.",
-    );
+    showFieldError("rankingName", "O título do ranking deve ter entre 2 e 100 caracteres.");
     return;
   }
 
@@ -366,7 +338,7 @@ async function handleSaveRanking(event) {
         name,
         category,
         visibility,
-        description,
+        description
       });
       showAppToast("Ranking atualizado com sucesso.");
     } else {
@@ -375,7 +347,7 @@ async function handleSaveRanking(event) {
         name,
         category,
         visibility,
-        description,
+        description
       });
       const created = await createRanking(payload);
       saveActiveRankingId(created.id);
@@ -384,7 +356,9 @@ async function handleSaveRanking(event) {
 
     const modalEl = document.getElementById("rankingModal");
     const modal = window.bootstrap.Modal.getInstance(modalEl);
-    if (modal) modal.hide();
+    if (modal) {
+      modal.hide();
+    }
 
     await loadDashboardData();
   } catch (error) {
@@ -397,9 +371,11 @@ async function handleSaveRanking(event) {
 
 async function handleDeleteRanking(ranking) {
   const confirmed = window.confirm(
-    `Deseja realmente excluir o ranking "${ranking.name}"?\nTodas as músicas vinculadas a ele também serão removidas.`,
+    `Deseja realmente excluir o ranking "${ranking.name}"?\nTodas as músicas vinculadas a ele também serão removidas.`
   );
-  if (!confirmed) return;
+  if (!confirmed) {
+    return;
+  }
 
   try {
     await deleteRanking(ranking.id);
@@ -412,7 +388,9 @@ async function handleDeleteRanking(ranking) {
 }
 
 $(async function () {
-  if (!currentUser) return;
+  if (!currentUser) {
+    return;
+  }
 
   await loadSharedLayout("dashboard");
 
@@ -428,14 +406,10 @@ $(async function () {
     activeVisibilityFilter = $(this).data("filter");
     $("#visibilityFilterTabs .filter-tab-btn")
       .removeClass("active")
-      .addClass(
-        "btn-outline-secondary bg-white border-light-subtle text-secondary",
-      );
+      .addClass("btn-outline-secondary bg-white border-light-subtle text-secondary");
     $(this)
       .addClass("active")
-      .removeClass(
-        "btn-outline-secondary bg-white border-light-subtle text-secondary",
-      );
+      .removeClass("btn-outline-secondary bg-white border-light-subtle text-secondary");
     applyFiltersAndRender();
   });
 

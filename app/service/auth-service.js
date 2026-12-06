@@ -8,7 +8,7 @@ import {
   saveSessionUser,
   getSessionUser,
   clearSessionUser,
-  isAuthenticated,
+  isAuthenticated
 } from "../util/storage.js";
 import { getUserByEmail, createUser } from "./api.js";
 import { createUserModel } from "../model/user.js";
@@ -19,7 +19,7 @@ import {
   isRequired,
   isValidName,
   showFieldError,
-  clearFormErrors,
+  clearFormErrors
 } from "../util/validations.js";
 
 /**
@@ -45,14 +45,13 @@ async function handleLogin(event) {
   }
 
   if (!isValidPassword(password)) {
-    showFieldError(
-      "login-password",
-      "A senha deve ter no mínimo 8 caracteres.",
-    );
+    showFieldError("login-password", "A senha deve ter no mínimo 8 caracteres.");
     hasError = true;
   }
 
-  if (hasError) return;
+  if (hasError) {
+    return;
+  }
 
   try {
     const user = await getUserByEmail(email);
@@ -71,10 +70,7 @@ async function handleLogin(event) {
     window.location.href = "../dashboard/index.html";
   } catch (error) {
     console.error("Erro ao fazer login:", error);
-    showFieldError(
-      "login-username",
-      error.message || "Não foi possível conectar ao servidor.",
-    );
+    showFieldError("login-username", error.message || "Não foi possível conectar ao servidor.");
   }
 }
 
@@ -110,10 +106,7 @@ async function handleRegister(event) {
   }
 
   if (!isValidPhone(phone)) {
-    showFieldError(
-      "reg-phone",
-      "Informe um telefone válido no formato (00) 00000-0000.",
-    );
+    showFieldError("reg-phone", "Informe um telefone válido no formato (00) 00000-0000.");
     hasError = true;
   }
 
@@ -123,14 +116,13 @@ async function handleRegister(event) {
   }
 
   if (!acceptTerms) {
-    showFieldError(
-      "acceptTerms",
-      "Você deve aceitar os termos para continuar.",
-    );
+    showFieldError("acceptTerms", "Você deve aceitar os termos para continuar.");
     hasError = true;
   }
 
-  if (hasError) return;
+  if (hasError) {
+    return;
+  }
 
   try {
     const existing = await getUserByEmail(email);
@@ -146,10 +138,7 @@ async function handleRegister(event) {
     window.location.href = "../dashboard/index.html";
   } catch (error) {
     console.error("Erro ao cadastrar:", error);
-    showFieldError(
-      "reg-email",
-      error.message || "Não foi possível criar a conta.",
-    );
+    showFieldError("reg-email", error.message || "Não foi possível criar a conta.");
   }
 }
 
@@ -180,11 +169,4 @@ function getCurrentUser() {
   return getSessionUser();
 }
 
-export {
-  handleLogin,
-  handleRegister,
-  handleLogout,
-  requireAuth,
-  getCurrentUser,
-  isAuthenticated,
-};
+export { handleLogin, handleRegister, handleLogout, requireAuth, getCurrentUser, isAuthenticated };

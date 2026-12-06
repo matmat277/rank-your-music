@@ -7,7 +7,7 @@ const STORAGE_KEYS = {
   SESSION_USER: "rym_session_user",
   REMEMBER_ME: "rym_remember_me",
   USER_PREFERENCES: "rym_user_preferences",
-  ACTIVE_RANKING_ID: "rym_active_ranking_id",
+  ACTIVE_RANKING_ID: "rym_active_ranking_id"
 };
 
 /**
@@ -20,7 +20,7 @@ function saveSessionUser(user, rememberMe = false) {
     name: user.name,
     email: user.email,
     phone: user.phone || "",
-    loggedAt: new Date().toISOString(),
+    loggedAt: new Date().toISOString()
   };
 
   sessionStorage.setItem(STORAGE_KEYS.SESSION_USER, JSON.stringify(payload));
@@ -107,7 +107,9 @@ function savePreference(key, value) {
  */
 function getPreferences() {
   const raw = localStorage.getItem(STORAGE_KEYS.USER_PREFERENCES);
-  if (!raw) return {};
+  if (!raw) {
+    return {};
+  }
   try {
     return JSON.parse(raw);
   } catch {
@@ -124,5 +126,5 @@ export {
   saveActiveRankingId,
   getActiveRankingId,
   savePreference,
-  getPreferences,
+  getPreferences
 };

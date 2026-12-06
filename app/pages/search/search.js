@@ -4,25 +4,12 @@
  */
 
 import { requireAuth } from "../../service/auth-service.js";
-import {
-  getRankingsByUser,
-  getTracksByRanking,
-  addTrack,
-} from "../../service/api.js";
-import { searchMusic } from "../../service/music-service.js";
+import { getRankingsByUser, getTracksByRanking, addTrack } from "../../service/api.js";
+import { searchMusic, getCoverArtSrcset } from "../../service/music-service.js";
 import { createTrackModel } from "../../model/track.js";
 import { getActiveRankingId, saveActiveRankingId } from "../../util/storage.js";
-import {
-  isValidScore,
-  showFieldError,
-  clearFormErrors,
-} from "../../util/validations.js";
-import {
-  DEFAULT_COVER_PATH,
-  escapeHtml,
-  loadSharedLayout,
-  showAppToast,
-} from "../../index.js";
+import { isValidScore, showFieldError, clearFormErrors } from "../../util/validations.js";
+import { DEFAULT_COVER_PATH, escapeHtml, loadSharedLayout, showAppToast } from "../../index.js";
 
 const $ = window.jQuery;
 const currentUser = requireAuth();
@@ -34,7 +21,9 @@ let searchResults = [];
 let selectedTrack = null;
 
 function formatDuration(ms) {
-  if (!ms || !Number.isFinite(Number(ms))) return null;
+  if (!ms || !Number.isFinite(Number(ms))) {
+    return null;
+  }
   const totalSec = Math.round(Number(ms) / 1000);
   const mins = Math.floor(totalSec / 60);
   const secs = String(totalSec % 60).padStart(2, "0");
@@ -42,7 +31,9 @@ function formatDuration(ms) {
 }
 
 async function loadUserRankings() {
-  if (!currentUser) return;
+  if (!currentUser) {
+    return;
+  }
 
   try {
     userRankings = await getRankingsByUser(currentUser.id);
@@ -50,18 +41,16 @@ async function loadUserRankings() {
     $select.empty();
 
     if (userRankings.length === 0) {
-      $select.append(
-        '<option value="">Você ainda não possui rankings</option>',
-      );
+      $select.append('<option value="">Você ainda não possui rankings</option>');
       $select.prop("disabled", true);
       $("#contextRankingText").html(
-        'Você ainda não possui nenhum ranking. <a href="../dashboard/index.html" class="fw-bold text-brand">Crie um ranking no Dashboard</a> primeiro.',
+        'Você ainda não possui nenhum ranking. <a href="../dashboard/index.html" class="fw-bold text-brand">Crie um ranking no Dashboard</a> primeiro.'
       );
       $("#contextRankingLink").attr("href", "../dashboard/index.html");
       $("#queueTitle").text("Nenhum ranking disponível");
       $("#queueCountBadge").text("0 faixas");
       $("#queuePreviewList").html(
-        '<li class="list-group-item px-0 py-2 text-muted">Crie um ranking no Dashboard para adicionar músicas.</li>',
+        '<li class="list-group-item px-0 py-2 text-muted">Crie um ranking no Dashboard para adicionar músicas.</li>'
       );
       return;
     }
@@ -77,7 +66,7 @@ async function loadUserRankings() {
 
     userRankings.forEach((ranking) => {
       $select.append(
-        `<option value="${escapeHtml(ranking.id)}">${escapeHtml(ranking.name)}</option>`,
+        `<option value="${escapeHtml(ranking.id)}">${escapeHtml(ranking.name)}</option>`
       );
     });
 
@@ -89,15 +78,15 @@ async function loadUserRankings() {
     await loadQueueForRanking(selectedRankingId);
   } catch (error) {
     console.error("Erro ao carregar rankings do usuário:", error);
-    $("#contextRankingText").text(
-      error.message || "Erro ao carregar rankings.",
-    );
+    $("#contextRankingText").text(error.message || "Erro ao carregar rankings.");
   }
 }
 
 async function loadQueueForRanking(rankingId) {
   const ranking = userRankings.find((r) => String(r.id) === String(rankingId));
-  if (!ranking) return;
+  if (!ranking) {
+    return;
+  }
 
   const detailUrl = `../ranking-detail/index.html?id=${encodeURIComponent(ranking.id)}`;
   $("#contextRankingLink").attr("href", detailUrl);
@@ -108,7 +97,7 @@ async function loadQueueForRanking(rankingId) {
   try {
     currentQueueTracks = await getTracksByRanking(ranking.id);
     $("#contextRankingText").html(
-      `Ranking de destino ativo: <strong class="fw-bold text-dark">${escapeHtml(ranking.name)}</strong> (${currentQueueTracks.length} faixa(s))`,
+      `Ranking de destino ativo: <strong class="fw-bold text-dark">${escapeHtml(ranking.name)}</strong> (${currentQueueTracks.length} faixa(s))`
     );
     $("#queueCountBadge").text(`${currentQueueTracks.length} faixa(s)`);
     $("#rankPosition").val(currentQueueTracks.length + 1);
@@ -118,7 +107,7 @@ async function loadQueueForRanking(rankingId) {
 
     if (currentQueueTracks.length === 0) {
       $list.html(
-        '<li class="list-group-item px-0 py-2 text-muted">Nenhuma faixa neste ranking ainda.</li>',
+        '<li class="list-group-item px-0 py-2 text-muted">Nenhuma faixa neste ranking ainda.</li>'
       );
       return;
     }
@@ -140,9 +129,7 @@ async function loadQueueForRanking(rankingId) {
     });
   } catch (error) {
     console.error("Erro ao carregar fila do ranking:", error);
-    $("#contextRankingText").text(
-      error.message || "Erro ao carregar faixas do ranking.",
-    );
+    $("#contextRankingText").text(error.message || "Erro ao carregar faixas do ranking.");
   }
 }
 
@@ -183,17 +170,27 @@ function renderSearchResults(results, query) {
   results.forEach((item, index) => {
     const duration = formatDuration(item.durationMs);
     const metaParts = [item.artist];
-    if (item.album && item.kind === "recording") metaParts.push(item.album);
-    if (item.year) metaParts.push(String(item.year));
-    if (item.label) metaParts.push(item.label);
+    if (item.album && item.kind === "recording") {
+      metaParts.push(item.album);
+    }
+    if (item.year) {
+      metaParts.push(String(item.year));
+    }
+    if (item.label) {
+      metaParts.push(item.label);
+    }
 
     const subParts = [];
-    subParts.push(
-      item.kind === "release" ? "Álbum (Release)" : "Música (Recording)",
-    );
-    if (duration) subParts.push(`Duração: ${duration}`);
-    if (item.trackCount) subParts.push(`${item.trackCount} faixas`);
-    if (item.genre) subParts.push(item.genre);
+    subParts.push(item.kind === "release" ? "Álbum (Release)" : "Música (Recording)");
+    if (duration) {
+      subParts.push(`Duração: ${duration}`);
+    }
+    if (item.trackCount) {
+      subParts.push(`${item.trackCount} faixas`);
+    }
+    if (item.genre) {
+      subParts.push(item.genre);
+    }
 
     const coverSrc = item.coverArt || DEFAULT_COVER_PATH;
 
@@ -202,8 +199,11 @@ function renderSearchResults(results, query) {
         <div class="d-flex align-items-center gap-3 min-w-0">
           <img
             src="${escapeHtml(coverSrc)}"
+            srcset="${getCoverArtSrcset(item.coverArt)}"
             alt="${escapeHtml(item.title)}"
             class="album-art-md flex-shrink-0"
+            loading="lazy"
+            decoding="async"
             onerror="this.onerror=null;this.src='${DEFAULT_COVER_PATH}'"
           />
           <div class="min-w-0">
@@ -235,8 +235,12 @@ function selectTrack(item, index) {
   $("#sidebarAlbumTitle").text(item.title);
 
   const infoParts = [item.artist];
-  if (item.album && item.kind === "recording") infoParts.push(item.album);
-  if (item.year) infoParts.push(String(item.year));
+  if (item.album && item.kind === "recording") {
+    infoParts.push(item.album);
+  }
+  if (item.year) {
+    infoParts.push(String(item.year));
+  }
   $("#sidebarAlbumArtist").text(infoParts.join(" • "));
 
   const $thumb = $("#sidebarAlbumThumb");
@@ -256,10 +260,7 @@ async function handleSearchSubmit(event) {
 
   const query = ($("#searchInput").val() || "").trim();
   if (query.length < 2) {
-    showFieldError(
-      "searchInput",
-      "Digite pelo menos 2 caracteres para pesquisar.",
-    );
+    showFieldError("searchInput", "Digite pelo menos 2 caracteres para pesquisar.");
     return;
   }
 
@@ -341,7 +342,7 @@ async function handleAddTrackSubmit(event) {
     position,
     tier,
     notes,
-    featured,
+    featured
   });
 
   const $confirmBtn = $("#confirmAddBtn");
@@ -357,17 +358,16 @@ async function handleAddTrackSubmit(event) {
     await loadQueueForRanking(selectedRankingId);
   } catch (error) {
     console.error("Erro ao adicionar faixa:", error);
-    showAppToast(
-      error.message || "Não foi possível salvar a música no JSON Server.",
-      "danger",
-    );
+    showAppToast(error.message || "Não foi possível salvar a música no JSON Server.", "danger");
   } finally {
     $confirmBtn.prop("disabled", false);
   }
 }
 
 $(async function () {
-  if (!currentUser) return;
+  if (!currentUser) {
+    return;
+  }
 
   await loadSharedLayout("search");
   await loadUserRankings();

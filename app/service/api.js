@@ -17,6 +17,7 @@ async function request(endpoint, options = {}) {
   } catch (networkError) {
     throw new Error(
       "Não foi possível conectar ao JSON Server em http://localhost:3000. Verifique se o servidor está em execução.",
+      { cause: networkError }
     );
   }
 
@@ -52,22 +53,18 @@ export async function getUserByEmail(email) {
     .toLowerCase();
   const users = await request(`users?email=${encodeURIComponent(normalized)}`);
   if (Array.isArray(users) && users.length > 0) {
-    return (
-      users.find((u) => String(u.email).toLowerCase() === normalized) || null
-    );
+    return users.find((u) => String(u.email).toLowerCase() === normalized) || null;
   }
   // Fallback para casos com capitalização diferente no db.json
   const allUsers = await getUsers();
-  return (
-    allUsers.find((u) => String(u.email).toLowerCase() === normalized) || null
-  );
+  return allUsers.find((u) => String(u.email).toLowerCase() === normalized) || null;
 }
 
 export async function createUser(userData) {
   return request("users", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(userData),
+    body: JSON.stringify(userData)
   });
 }
 
@@ -80,9 +77,7 @@ export async function getRankings() {
 export async function getRankingsByUser(userId) {
   const query = buildStringEqQuery("userId", userId);
   const rankings = await request(`rankings?${query}`);
-  return Array.isArray(rankings)
-    ? rankings.filter((r) => String(r.userId) === String(userId))
-    : [];
+  return Array.isArray(rankings) ? rankings.filter((r) => String(r.userId) === String(userId)) : [];
 }
 
 export async function getRankingById(rankingId) {
@@ -93,7 +88,7 @@ export async function createRanking(rankingData) {
   return request("rankings", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(rankingData),
+    body: JSON.stringify(rankingData)
   });
 }
 
@@ -103,8 +98,8 @@ export async function updateRanking(rankingId, rankingData) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       ...rankingData,
-      updatedAt: new Date().toISOString(),
-    }),
+      updatedAt: new Date().toISOString()
+    })
   });
 }
 
@@ -115,7 +110,7 @@ export async function deleteRanking(rankingId) {
   const linkedTracks = await getTracksByRanking(rankingId);
   await Promise.all(linkedTracks.map((track) => removeTrack(track.id)));
   await request(`rankings/${encodeURIComponent(rankingId)}`, {
-    method: "DELETE",
+    method: "DELETE"
   });
   return true;
 }
@@ -136,7 +131,7 @@ export async function addTrack(trackData) {
   return request("tracks", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(trackData),
+    body: JSON.stringify(trackData)
   });
 }
 
@@ -144,13 +139,13 @@ export async function updateTrack(trackId, trackData) {
   return request(`tracks/${encodeURIComponent(trackId)}`, {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(trackData),
+    body: JSON.stringify(trackData)
   });
 }
 
 export async function removeTrack(trackId) {
   await request(`tracks/${encodeURIComponent(trackId)}`, {
-    method: "DELETE",
+    method: "DELETE"
   });
   return true;
 }

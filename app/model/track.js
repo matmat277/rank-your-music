@@ -20,7 +20,7 @@ export function createTrackModel({
   tier = "A - Essencial",
   notes = "",
   featured = false,
-  addedAt = new Date().toISOString(),
+  addedAt = new Date().toISOString()
 }) {
   const parsedScore = Number(score);
   const parsedPos = Number.parseInt(position, 10);
@@ -42,7 +42,7 @@ export function createTrackModel({
     tier: String(tier || "A - Essencial"),
     notes: String(notes || "").trim(),
     featured: Boolean(featured),
-    addedAt,
+    addedAt
   };
 
   if (id !== undefined) {

@@ -2,11 +2,7 @@
  * Página de Autenticação (Login e Cadastro)
  */
 
-import {
-  handleLogin,
-  handleRegister,
-  isAuthenticated,
-} from "../../service/auth-service.js";
+import { handleLogin, handleRegister, isAuthenticated } from "../../service/auth-service.js";
 
 // Se já estiver autenticado, vai direto ao dashboard
 if (isAuthenticated()) {

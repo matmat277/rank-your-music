@@ -10,7 +10,7 @@ export function createRankingModel({
   visibility = "public",
   category = "Geral",
   createdAt = new Date().toISOString(),
-  updatedAt = new Date().toISOString(),
+  updatedAt = new Date().toISOString()
 }) {
   const ranking = {
     userId: String(userId),
@@ -19,7 +19,7 @@ export function createRankingModel({
     visibility: visibility === "private" ? "private" : "public",
     category: String(category || "Geral").trim(),
     createdAt,
-    updatedAt,
+    updatedAt
   };
   if (id !== undefined) {
     ranking.id = String(id);

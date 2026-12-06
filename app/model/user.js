@@ -8,7 +8,7 @@ export function createUserModel({
   email,
   phone = "",
   password,
-  createdAt = new Date().toISOString(),
+  createdAt = new Date().toISOString()
 }) {
   const user = {
     name: String(name || "").trim(),
@@ -17,7 +17,7 @@ export function createUserModel({
       .toLowerCase(),
     phone: String(phone || "").trim(),
     password: String(password || ""),
-    createdAt,
+    createdAt
   };
   if (id !== undefined) {
     user.id = String(id);
@@ -34,6 +34,6 @@ export function toSessionUser(user) {
     name: user.name,
     email: user.email,
     phone: user.phone || "",
-    loggedAt: new Date().toISOString(),
+    loggedAt: new Date().toISOString()
   };
 }
