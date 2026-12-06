@@ -12,12 +12,12 @@
       <a href="./pages/login/index.html">acesse a tela de login</a>.
     </p>
     <script type="module">
-      import { isAuthenticated } from './util/storage.js';
+      import { isAuthenticated } from "./util/storage.js";
 
       if (isAuthenticated()) {
-        window.location.replace('./pages/dashboard/index.html');
+        window.location.replace("./pages/dashboard/index.html");
       } else {
-        window.location.replace('./pages/login/index.html');
+        window.location.replace("./pages/login/index.html");
       }
     </script>
   </body>

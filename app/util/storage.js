@@ -4,10 +4,10 @@
  */
 
 const STORAGE_KEYS = {
-  SESSION_USER: 'rym_session_user',
-  REMEMBER_ME: 'rym_remember_me',
-  USER_PREFERENCES: 'rym_user_preferences',
-  ACTIVE_RANKING_ID: 'rym_active_ranking_id',
+  SESSION_USER: "rym_session_user",
+  REMEMBER_ME: "rym_remember_me",
+  USER_PREFERENCES: "rym_user_preferences",
+  ACTIVE_RANKING_ID: "rym_active_ranking_id",
 };
 
 /**
@@ -19,7 +19,7 @@ function saveSessionUser(user, rememberMe = false) {
     id: String(user.id),
     name: user.name,
     email: user.email,
-    phone: user.phone || '',
+    phone: user.phone || "",
     loggedAt: new Date().toISOString(),
   };
 

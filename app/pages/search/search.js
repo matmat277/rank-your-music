@@ -3,26 +3,26 @@
  * Integração real com MusicBrainz API + Cover Art Archive e persistência no JSON Server.
  */
 
-import { requireAuth } from '../../service/auth-service.js';
+import { requireAuth } from "../../service/auth-service.js";
 import {
   getRankingsByUser,
   getTracksByRanking,
   addTrack,
-} from '../../service/api.js';
-import { searchMusic } from '../../service/music-service.js';
-import { createTrackModel } from '../../model/track.js';
-import { getActiveRankingId, saveActiveRankingId } from '../../util/storage.js';
+} from "../../service/api.js";
+import { searchMusic } from "../../service/music-service.js";
+import { createTrackModel } from "../../model/track.js";
+import { getActiveRankingId, saveActiveRankingId } from "../../util/storage.js";
 import {
   isValidScore,
   showFieldError,
   clearFormErrors,
-} from '../../util/validations.js';
+} from "../../util/validations.js";
 import {
   DEFAULT_COVER_PATH,
   escapeHtml,
   loadSharedLayout,
   showAppToast,
-} from '../../index.js';
+} from "../../index.js";
 
 const $ = window.jQuery;
 const currentUser = requireAuth();
@@ -37,7 +37,7 @@ function formatDuration(ms) {
   if (!ms || !Number.isFinite(Number(ms))) return null;
   const totalSec = Math.round(Number(ms) / 1000);
   const mins = Math.floor(totalSec / 60);
-  const secs = String(totalSec % 60).padStart(2, '0');
+  const secs = String(totalSec % 60).padStart(2, "0");
   return `${mins}:${secs}`;
 }
 
@@ -46,26 +46,28 @@ async function loadUserRankings() {
 
   try {
     userRankings = await getRankingsByUser(currentUser.id);
-    const $select = $('#targetRankingSelect');
+    const $select = $("#targetRankingSelect");
     $select.empty();
 
     if (userRankings.length === 0) {
-      $select.append('<option value="">Você ainda não possui rankings</option>');
-      $select.prop('disabled', true);
-      $('#contextRankingText').html(
-        'Você ainda não possui nenhum ranking. <a href="../dashboard/index.html" class="fw-bold text-brand">Crie um ranking no Dashboard</a> primeiro.'
+      $select.append(
+        '<option value="">Você ainda não possui rankings</option>',
       );
-      $('#contextRankingLink').attr('href', '../dashboard/index.html');
-      $('#queueTitle').text('Nenhum ranking disponível');
-      $('#queueCountBadge').text('0 faixas');
-      $('#queuePreviewList').html(
-        '<li class="list-group-item px-0 py-2 text-muted">Crie um ranking no Dashboard para adicionar músicas.</li>'
+      $select.prop("disabled", true);
+      $("#contextRankingText").html(
+        'Você ainda não possui nenhum ranking. <a href="../dashboard/index.html" class="fw-bold text-brand">Crie um ranking no Dashboard</a> primeiro.',
+      );
+      $("#contextRankingLink").attr("href", "../dashboard/index.html");
+      $("#queueTitle").text("Nenhum ranking disponível");
+      $("#queueCountBadge").text("0 faixas");
+      $("#queuePreviewList").html(
+        '<li class="list-group-item px-0 py-2 text-muted">Crie um ranking no Dashboard para adicionar músicas.</li>',
       );
       return;
     }
 
     const urlParams = new URLSearchParams(window.location.search);
-    const urlRankingId = urlParams.get('rankingId');
+    const urlRankingId = urlParams.get("rankingId");
     const savedId = getActiveRankingId();
 
     const matched =
@@ -75,19 +77,21 @@ async function loadUserRankings() {
 
     userRankings.forEach((ranking) => {
       $select.append(
-        `<option value="${escapeHtml(ranking.id)}">${escapeHtml(ranking.name)}</option>`
+        `<option value="${escapeHtml(ranking.id)}">${escapeHtml(ranking.name)}</option>`,
       );
     });
 
-    $select.prop('disabled', false);
+    $select.prop("disabled", false);
     selectedRankingId = String(matched.id);
     $select.val(selectedRankingId);
     saveActiveRankingId(selectedRankingId);
 
     await loadQueueForRanking(selectedRankingId);
   } catch (error) {
-    console.error('Erro ao carregar rankings do usuário:', error);
-    $('#contextRankingText').text(error.message || 'Erro ao carregar rankings.');
+    console.error("Erro ao carregar rankings do usuário:", error);
+    $("#contextRankingText").text(
+      error.message || "Erro ao carregar rankings.",
+    );
   }
 }
 
@@ -96,29 +100,31 @@ async function loadQueueForRanking(rankingId) {
   if (!ranking) return;
 
   const detailUrl = `../ranking-detail/index.html?id=${encodeURIComponent(ranking.id)}`;
-  $('#contextRankingLink').attr('href', detailUrl);
-  $('#cancelToDetailLink').attr('href', detailUrl);
-  $('#queueViewAllLink').attr('href', detailUrl);
-  $('#queueTitle').text(`Fila em "${ranking.name}"`);
+  $("#contextRankingLink").attr("href", detailUrl);
+  $("#cancelToDetailLink").attr("href", detailUrl);
+  $("#queueViewAllLink").attr("href", detailUrl);
+  $("#queueTitle").text(`Fila em "${ranking.name}"`);
 
   try {
     currentQueueTracks = await getTracksByRanking(ranking.id);
-    $('#contextRankingText').html(
-      `Ranking de destino ativo: <strong class="fw-bold text-dark">${escapeHtml(ranking.name)}</strong> (${currentQueueTracks.length} faixa(s))`
+    $("#contextRankingText").html(
+      `Ranking de destino ativo: <strong class="fw-bold text-dark">${escapeHtml(ranking.name)}</strong> (${currentQueueTracks.length} faixa(s))`,
     );
-    $('#queueCountBadge').text(`${currentQueueTracks.length} faixa(s)`);
-    $('#rankPosition').val(currentQueueTracks.length + 1);
+    $("#queueCountBadge").text(`${currentQueueTracks.length} faixa(s)`);
+    $("#rankPosition").val(currentQueueTracks.length + 1);
 
-    const $list = $('#queuePreviewList');
+    const $list = $("#queuePreviewList");
     $list.empty();
 
     if (currentQueueTracks.length === 0) {
-      $list.html('<li class="list-group-item px-0 py-2 text-muted">Nenhuma faixa neste ranking ainda.</li>');
+      $list.html(
+        '<li class="list-group-item px-0 py-2 text-muted">Nenhuma faixa neste ranking ainda.</li>',
+      );
       return;
     }
 
     currentQueueTracks.slice(0, 5).forEach((track, idx) => {
-      const pos = String(track.position || idx + 1).padStart(2, '0');
+      const pos = String(track.position || idx + 1).padStart(2, "0");
       $list.append(`
         <li class="list-group-item px-0 py-2 d-flex align-items-center justify-content-between border-light-subtle">
           <div class="d-flex align-items-center gap-2 min-w-0">
@@ -133,14 +139,16 @@ async function loadQueueForRanking(rankingId) {
       `);
     });
   } catch (error) {
-    console.error('Erro ao carregar fila do ranking:', error);
-    $('#contextRankingText').text(error.message || 'Erro ao carregar faixas do ranking.');
+    console.error("Erro ao carregar fila do ranking:", error);
+    $("#contextRankingText").text(
+      error.message || "Erro ao carregar faixas do ranking.",
+    );
   }
 }
 
 function renderSearchLoading() {
-  $('#resultsCountLabel').text('(buscando...)');
-  $('#searchResultsList').html(`
+  $("#resultsCountLabel").text("(buscando...)");
+  $("#searchResultsList").html(`
     <div class="custom-card p-4 text-center text-muted small">
       <div class="spinner-border spinner-border-sm text-brand me-2" role="status"></div>
       Consultando API pública da MusicBrainz...
@@ -149,8 +157,8 @@ function renderSearchLoading() {
 }
 
 function renderSearchError(message) {
-  $('#resultsCountLabel').text('(erro)');
-  $('#searchResultsList').html(`
+  $("#resultsCountLabel").text("(erro)");
+  $("#searchResultsList").html(`
     <div class="alert alert-danger small mb-0">
       <i class="bi bi-exclamation-triangle-fill me-2"></i>${escapeHtml(message)}
     </div>
@@ -158,9 +166,9 @@ function renderSearchError(message) {
 }
 
 function renderSearchResults(results, query) {
-  const $container = $('#searchResultsList');
+  const $container = $("#searchResultsList");
   $container.empty();
-  $('#resultsCountLabel').text(`(${results.length} item(ns))`);
+  $("#resultsCountLabel").text(`(${results.length} item(ns))`);
 
   if (results.length === 0) {
     $container.html(`
@@ -175,12 +183,14 @@ function renderSearchResults(results, query) {
   results.forEach((item, index) => {
     const duration = formatDuration(item.durationMs);
     const metaParts = [item.artist];
-    if (item.album && item.kind === 'recording') metaParts.push(item.album);
+    if (item.album && item.kind === "recording") metaParts.push(item.album);
     if (item.year) metaParts.push(String(item.year));
     if (item.label) metaParts.push(item.label);
 
     const subParts = [];
-    subParts.push(item.kind === 'release' ? 'Álbum (Release)' : 'Música (Recording)');
+    subParts.push(
+      item.kind === "release" ? "Álbum (Release)" : "Música (Recording)",
+    );
     if (duration) subParts.push(`Duração: ${duration}`);
     if (item.trackCount) subParts.push(`${item.trackCount} faixas`);
     if (item.genre) subParts.push(item.genre);
@@ -198,9 +208,9 @@ function renderSearchResults(results, query) {
           />
           <div class="min-w-0">
             <h3 class="h6 fw-bold text-dark text-truncate mb-1">${escapeHtml(item.title)}</h3>
-            <p class="text-muted small text-truncate mb-1">${escapeHtml(metaParts.join(' • '))}</p>
+            <p class="text-muted small text-truncate mb-1">${escapeHtml(metaParts.join(" • "))}</p>
             <div class="d-flex flex-wrap align-items-center gap-2 small text-muted" style="font-size: 11px">
-              <span>${escapeHtml(subParts.join(' • '))}</span>
+              <span>${escapeHtml(subParts.join(" • "))}</span>
             </div>
           </div>
         </div>
@@ -211,88 +221,91 @@ function renderSearchResults(results, query) {
       </article>
     `);
 
-    $card.find('.select-track-btn').on('click', () => selectTrack(item, index));
+    $card.find(".select-track-btn").on("click", () => selectTrack(item, index));
     $container.append($card);
   });
 }
 
 function selectTrack(item, index) {
   selectedTrack = item;
-  $('.search-result-card').removeClass('selected');
-  $(`.search-result-card[data-result-index="${index}"]`).addClass('selected');
+  $(".search-result-card").removeClass("selected");
+  $(`.search-result-card[data-result-index="${index}"]`).addClass("selected");
 
-  $('#selectionBadge').text('Selecionado');
-  $('#sidebarAlbumTitle').text(item.title);
+  $("#selectionBadge").text("Selecionado");
+  $("#sidebarAlbumTitle").text(item.title);
 
   const infoParts = [item.artist];
-  if (item.album && item.kind === 'recording') infoParts.push(item.album);
+  if (item.album && item.kind === "recording") infoParts.push(item.album);
   if (item.year) infoParts.push(String(item.year));
-  $('#sidebarAlbumArtist').text(infoParts.join(' • '));
+  $("#sidebarAlbumArtist").text(infoParts.join(" • "));
 
-  const $thumb = $('#sidebarAlbumThumb');
+  const $thumb = $("#sidebarAlbumThumb");
   $thumb
-    .off('error')
-    .on('error', function () {
+    .off("error")
+    .on("error", function () {
       this.src = DEFAULT_COVER_PATH;
     })
-    .attr('src', item.coverArt || DEFAULT_COVER_PATH);
+    .attr("src", item.coverArt || DEFAULT_COVER_PATH);
 
-  $('#confirmAddBtn').prop('disabled', !selectedRankingId);
+  $("#confirmAddBtn").prop("disabled", !selectedRankingId);
 }
 
 async function handleSearchSubmit(event) {
   event.preventDefault();
-  clearFormErrors('musicSearchForm');
+  clearFormErrors("musicSearchForm");
 
-  const query = ($('#searchInput').val() || '').trim();
+  const query = ($("#searchInput").val() || "").trim();
   if (query.length < 2) {
-    showFieldError('searchInput', 'Digite pelo menos 2 caracteres para pesquisar.');
+    showFieldError(
+      "searchInput",
+      "Digite pelo menos 2 caracteres para pesquisar.",
+    );
     return;
   }
 
-  const searchType = $('input[name="searchType"]:checked').val() || 'recording';
-  const $btn = $('#searchBtn');
-  $btn.prop('disabled', true);
+  const searchType = $('input[name="searchType"]:checked').val() || "recording";
+  const $btn = $("#searchBtn");
+  $btn.prop("disabled", true);
   renderSearchLoading();
 
   try {
     searchResults = await searchMusic(query, searchType);
     renderSearchResults(searchResults, query);
   } catch (error) {
-    console.error('Erro na busca MusicBrainz:', error);
-    renderSearchError(error.message || 'Falha ao consultar a MusicBrainz API.');
+    console.error("Erro na busca MusicBrainz:", error);
+    renderSearchError(error.message || "Falha ao consultar a MusicBrainz API.");
   } finally {
-    $btn.prop('disabled', false);
+    $btn.prop("disabled", false);
   }
 }
 
 async function handleAddTrackSubmit(event) {
   event.preventDefault();
-  clearFormErrors('addTrackForm');
+  clearFormErrors("addTrackForm");
 
   if (!selectedRankingId) {
-    showFieldError('targetRankingSelect', 'Selecione um ranking de destino.');
+    showFieldError("targetRankingSelect", "Selecione um ranking de destino.");
     return;
   }
 
   if (!selectedTrack) {
-    showAppToast('Selecione uma música nos resultados primeiro.', 'warning');
+    showAppToast("Selecione uma música nos resultados primeiro.", "warning");
     return;
   }
 
-  const score = Number($('#ratingRange').val());
-  const position = Number.parseInt($('#rankPosition').val(), 10);
-  const tier = $('#tierSelect').val();
-  const featured = $('#featuredTrackCheck').is(':checked');
-  const notes = ($('#reviewNotes').val() || '').trim();
+  const score = Number($("#ratingRange").val());
+  const position = Number.parseInt($("#rankPosition").val(), 10);
+  const tier = $("#tierSelect").val();
+  const featured = $("#featuredTrackCheck").is(":checked");
+  const notes = ($("#reviewNotes").val() || "").trim();
 
   if (!isValidScore(score)) {
-    showFieldError('ratingRange', 'A nota deve estar entre 1.0 e 10.0.');
+    showFieldError("ratingRange", "A nota deve estar entre 1.0 e 10.0.");
     return;
   }
 
   if (!Number.isFinite(position) || position < 1) {
-    showFieldError('rankPosition', 'Informe uma posição válida (>= 1).');
+    showFieldError("rankPosition", "Informe uma posição válida (>= 1).");
     return;
   }
 
@@ -308,7 +321,7 @@ async function handleAddTrackSubmit(event) {
   });
 
   if (isDuplicate) {
-    showAppToast('Esta música já foi adicionada a este ranking.', 'warning');
+    showAppToast("Esta música já foi adicionada a este ranking.", "warning");
     return;
   }
 
@@ -331,48 +344,51 @@ async function handleAddTrackSubmit(event) {
     featured,
   });
 
-  const $confirmBtn = $('#confirmAddBtn');
-  $confirmBtn.prop('disabled', true);
+  const $confirmBtn = $("#confirmAddBtn");
+  $confirmBtn.prop("disabled", true);
 
   try {
     await addTrack(payload);
     showAppToast(`"${selectedTrack.title}" adicionada ao ranking!`);
 
-    $('#reviewNotes').val('');
-    $('#featuredTrackCheck').prop('checked', false);
+    $("#reviewNotes").val("");
+    $("#featuredTrackCheck").prop("checked", false);
 
     await loadQueueForRanking(selectedRankingId);
   } catch (error) {
-    console.error('Erro ao adicionar faixa:', error);
-    showAppToast(error.message || 'Não foi possível salvar a música no JSON Server.', 'danger');
+    console.error("Erro ao adicionar faixa:", error);
+    showAppToast(
+      error.message || "Não foi possível salvar a música no JSON Server.",
+      "danger",
+    );
   } finally {
-    $confirmBtn.prop('disabled', false);
+    $confirmBtn.prop("disabled", false);
   }
 }
 
 $(async function () {
   if (!currentUser) return;
 
-  await loadSharedLayout('search');
+  await loadSharedLayout("search");
   await loadUserRankings();
 
-  $('#clearSearchBtn').on('click', () => {
-    $('#searchInput').val('').trigger('focus');
+  $("#clearSearchBtn").on("click", () => {
+    $("#searchInput").val("").trigger("focus");
   });
 
-  $('#ratingRange').on('input', function () {
-    $('#ratingDisplay').text(`${Number($(this).val()).toFixed(1)} / 10.0`);
+  $("#ratingRange").on("input", function () {
+    $("#ratingDisplay").text(`${Number($(this).val()).toFixed(1)} / 10.0`);
   });
 
-  $('#targetRankingSelect').on('change', async function () {
+  $("#targetRankingSelect").on("change", async function () {
     selectedRankingId = $(this).val() || null;
     saveActiveRankingId(selectedRankingId);
-    $('#confirmAddBtn').prop('disabled', !(selectedRankingId && selectedTrack));
+    $("#confirmAddBtn").prop("disabled", !(selectedRankingId && selectedTrack));
     if (selectedRankingId) {
       await loadQueueForRanking(selectedRankingId);
     }
   });
 
-  $('#musicSearchForm').on('submit', handleSearchSubmit);
-  $('#addTrackForm').on('submit', handleAddTrackSubmit);
+  $("#musicSearchForm").on("submit", handleSearchSubmit);
+  $("#addTrackForm").on("submit", handleAddTrackSubmit);
 });

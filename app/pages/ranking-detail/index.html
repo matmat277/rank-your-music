@@ -38,7 +38,11 @@
               <i class="bi bi-arrow-left"></i> Voltar aos Rankings
             </a>
           </li>
-          <li class="breadcrumb-item active text-dark fw-bold" id="breadcrumbTitle" aria-current="page">
+          <li
+            class="breadcrumb-item active text-dark fw-bold"
+            id="breadcrumbTitle"
+            aria-current="page"
+          >
             Carregando...
           </li>
         </ol>
@@ -48,7 +52,10 @@
       <div id="detailStatus" class="mb-4 d-none"></div>
 
       <!-- Hero Summary Card -->
-      <section id="rankingHeroCard" class="custom-card p-4 p-md-5 mb-4 border-light-subtle shadow-sm">
+      <section
+        id="rankingHeroCard"
+        class="custom-card p-4 p-md-5 mb-4 border-light-subtle shadow-sm"
+      >
         <div class="row g-4 align-items-start justify-content-between">
           <div class="col-12 col-lg-8">
             <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
@@ -59,16 +66,25 @@
                 <span class="p-1 bg-success rounded-circle"></span>
                 Público
               </span>
-              <span id="rankingCategoryBadge" class="badge bg-light text-secondary border">Geral</span>
+              <span
+                id="rankingCategoryBadge"
+                class="badge bg-light text-secondary border"
+                >Geral</span
+              >
               <span class="text-muted small">•</span>
               <span class="text-muted small" id="rankingUpdatedText">—</span>
             </div>
 
-            <h1 class="h2 fw-bold text-dark mb-2 text-fluid-lg" id="rankingTitle">
+            <h1
+              class="h2 fw-bold text-dark mb-2 text-fluid-lg"
+              id="rankingTitle"
+            >
               Carregando ranking...
             </h1>
 
-            <div class="d-flex flex-wrap align-items-center gap-3 small text-muted mb-3">
+            <div
+              class="d-flex flex-wrap align-items-center gap-3 small text-muted mb-3"
+            >
               <div>
                 <span class="text-muted">Curador:</span>
                 <strong class="text-dark" id="rankingOwnerName">—</strong>
@@ -76,7 +92,9 @@
               <span>|</span>
               <div class="d-flex align-items-center gap-1">
                 <i class="bi bi-music-note-list text-muted"></i>
-                <span class="text-dark fw-medium" id="rankingTrackCountHero">0 faixa(s)</span>
+                <span class="text-dark fw-medium" id="rankingTrackCountHero"
+                  >0 faixa(s)</span
+                >
               </div>
               <span>|</span>
               <div class="d-flex align-items-center gap-1">
@@ -88,7 +106,9 @@
             <p class="text-secondary mb-0" id="rankingDescriptionText"></p>
           </div>
 
-          <div class="col-12 col-lg-4 d-flex flex-column align-items-lg-end gap-2">
+          <div
+            class="col-12 col-lg-4 d-flex flex-column align-items-lg-end gap-2"
+          >
             <a
               id="addTrackHeroBtn"
               href="../search/index.html"
@@ -129,7 +149,10 @@
             class="d-flex flex-wrap align-items-center justify-content-between gap-2 pb-2 mb-3 border-bottom border-light-subtle"
           >
             <div class="d-flex align-items-center gap-2">
-              <h2 class="h6 fw-bold text-uppercase text-muted mb-0" style="font-size: 11px; letter-spacing: 0.5px">
+              <h2
+                class="h6 fw-bold text-uppercase text-muted mb-0"
+                style="font-size: 11px; letter-spacing: 0.5px"
+              >
                 Lista de Músicas
               </h2>
               <span
@@ -141,8 +164,14 @@
             </div>
 
             <div class="d-flex align-items-center gap-2 small">
-              <label for="trackSortSelect" class="text-muted mb-0">Ordenar:</label>
-              <select id="trackSortSelect" class="form-select form-select-sm border-light-subtle" style="width: auto">
+              <label for="trackSortSelect" class="text-muted mb-0"
+                >Ordenar:</label
+              >
+              <select
+                id="trackSortSelect"
+                class="form-select form-select-sm border-light-subtle"
+                style="width: auto"
+              >
                 <option value="position">Por Posição (#)</option>
                 <option value="score">Por Maior Nota</option>
                 <option value="title">Por Título (A-Z)</option>
@@ -155,10 +184,19 @@
 
         <!-- RIGHT COLUMN: Real Analytics + Export -->
         <aside class="col-12 col-lg-4">
-          <section class="custom-card p-4 mb-4" aria-labelledby="titulo-estatisticas">
-            <div class="d-flex align-items-center justify-content-between pb-3 border-bottom border-light-subtle mb-3">
-              <h3 class="h6 fw-bold text-dark mb-0" id="titulo-estatisticas">Estatísticas Reais</h3>
-              <span class="badge bg-brand-soft text-brand border border-brand-subtle py-1 px-2">
+          <section
+            class="custom-card p-4 mb-4"
+            aria-labelledby="titulo-estatisticas"
+          >
+            <div
+              class="d-flex align-items-center justify-content-between pb-3 border-bottom border-light-subtle mb-3"
+            >
+              <h3 class="h6 fw-bold text-dark mb-0" id="titulo-estatisticas">
+                Estatísticas Reais
+              </h3>
+              <span
+                class="badge bg-brand-soft text-brand border border-brand-subtle py-1 px-2"
+              >
                 Calculado do db.json
               </span>
             </div>
@@ -166,30 +204,56 @@
             <div class="row g-2 mb-3">
               <div class="col-6">
                 <div class="bg-light border border-light-subtle rounded-3 p-2">
-                  <span class="text-muted small" style="font-size: 11px">Nota Média</span>
-                  <div class="fw-bold text-dark fs-6 mt-1" id="statAvgScore">—</div>
+                  <span class="text-muted small" style="font-size: 11px"
+                    >Nota Média</span
+                  >
+                  <div class="fw-bold text-dark fs-6 mt-1" id="statAvgScore">
+                    —
+                  </div>
                 </div>
               </div>
               <div class="col-6">
                 <div class="bg-light border border-light-subtle rounded-3 p-2">
-                  <span class="text-muted small" style="font-size: 11px">Nota Mediana</span>
-                  <div class="fw-bold text-brand fs-6 mt-1" id="statMedianScore">—</div>
+                  <span class="text-muted small" style="font-size: 11px"
+                    >Nota Mediana</span
+                  >
+                  <div
+                    class="fw-bold text-brand fs-6 mt-1"
+                    id="statMedianScore"
+                  >
+                    —
+                  </div>
                 </div>
               </div>
             </div>
 
             <figure class="mb-4">
-              <figcaption class="d-flex justify-content-between align-items-center small mb-2">
-                <span class="fw-semibold text-secondary">Distribuição de Notas</span>
-                <span class="text-muted" style="font-size: 11px" id="statPeakRange">—</span>
+              <figcaption
+                class="d-flex justify-content-between align-items-center small mb-2"
+              >
+                <span class="fw-semibold text-secondary"
+                  >Distribuição de Notas</span
+                >
+                <span
+                  class="text-muted"
+                  style="font-size: 11px"
+                  id="statPeakRange"
+                  >—</span
+                >
               </figcaption>
               <div class="chart-bar-container" id="scoreDistributionBars">
-                <div class="chart-bar bg-secondary-subtle" style="height: 5%"></div>
+                <div
+                  class="chart-bar bg-secondary-subtle"
+                  style="height: 5%"
+                ></div>
                 <div class="chart-bar bg-info-subtle" style="height: 5%"></div>
                 <div class="chart-bar bg-brand-soft" style="height: 5%"></div>
                 <div class="chart-bar bg-brand" style="height: 5%"></div>
               </div>
-              <div class="d-flex justify-content-between text-muted mt-1" style="font-size: 10px">
+              <div
+                class="d-flex justify-content-between text-muted mt-1"
+                style="font-size: 10px"
+              >
                 <span>&lt; 7.0</span>
                 <span>7.0–7.9</span>
                 <span>8.0–8.9</span>
@@ -198,7 +262,9 @@
             </figure>
 
             <div>
-              <span class="small fw-semibold text-secondary d-block mb-2">Distribuição por Tier</span>
+              <span class="small fw-semibold text-secondary d-block mb-2"
+                >Distribuição por Tier</span
+              >
               <div id="tierBreakdownContainer" class="small text-muted">
                 Adicione faixas para visualizar a composição.
               </div>
@@ -206,7 +272,9 @@
           </section>
 
           <section class="custom-card p-4" aria-labelledby="titulo-exportacao">
-            <h3 class="h6 fw-bold text-dark mb-3" id="titulo-exportacao">Exportação</h3>
+            <h3 class="h6 fw-bold text-dark mb-3" id="titulo-exportacao">
+              Exportação
+            </h3>
             <div class="d-grid gap-2 small">
               <button
                 type="button"
@@ -226,19 +294,33 @@
     </main>
 
     <!-- Edit Ranking Modal -->
-    <div class="modal fade" id="editRankingModal" tabindex="-1" aria-hidden="true">
+    <div
+      class="modal fade"
+      id="editRankingModal"
+      tabindex="-1"
+      aria-hidden="true"
+    >
       <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content rounded-4 border-0 shadow">
-          <div class="modal-header border-bottom border-light-subtle bg-light rounded-top-4">
+          <div
+            class="modal-header border-bottom border-light-subtle bg-light rounded-top-4"
+          >
             <h2 class="modal-title fw-bold text-dark fs-6">
               <i class="bi bi-pencil-square text-brand me-1"></i> Editar Ranking
             </h2>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Fechar"
+            ></button>
           </div>
           <form id="editRankingForm" novalidate>
             <div class="modal-body p-4">
               <div class="mb-3">
-                <label for="editRankingName" class="form-label small fw-semibold text-secondary"
+                <label
+                  for="editRankingName"
+                  class="form-label small fw-semibold text-secondary"
                   >Título do Ranking *</label
                 >
                 <input
@@ -251,21 +333,33 @@
                 />
               </div>
               <div class="mb-3">
-                <label for="editRankingCategory" class="form-label small fw-semibold text-secondary"
+                <label
+                  for="editRankingCategory"
+                  class="form-label small fw-semibold text-secondary"
                   >Categoria</label
                 >
-                <select class="form-select form-select-sm py-2" id="editRankingCategory">
+                <select
+                  class="form-select form-select-sm py-2"
+                  id="editRankingCategory"
+                >
                   <option value="Geral">Geral / Eclético</option>
-                  <option value="Rock & Alternativo">Rock &amp; Alternativo</option>
+                  <option value="Rock & Alternativo">
+                    Rock &amp; Alternativo
+                  </option>
                   <option value="Eletrônica & IDM">Eletrônica &amp; IDM</option>
                   <option value="Pop & R&B">Pop &amp; R&amp;B</option>
                   <option value="Hip-Hop & Rap">Hip-Hop &amp; Rap</option>
-                  <option value="Jazz & Instrumental">Jazz &amp; Instrumental</option>
+                  <option value="Jazz & Instrumental">
+                    Jazz &amp; Instrumental
+                  </option>
                   <option value="MPB & Brasileira">MPB &amp; Brasileira</option>
                 </select>
               </div>
               <div class="mb-3">
-                <span class="form-label d-block small fw-semibold text-secondary">Visibilidade</span>
+                <span
+                  class="form-label d-block small fw-semibold text-secondary"
+                  >Visibilidade</span
+                >
                 <div class="d-flex gap-3">
                   <div class="form-check">
                     <input
@@ -275,7 +369,9 @@
                       id="editVisPublic"
                       value="public"
                     />
-                    <label class="form-check-label small" for="editVisPublic">Público</label>
+                    <label class="form-check-label small" for="editVisPublic"
+                      >Público</label
+                    >
                   </div>
                   <div class="form-check">
                     <input
@@ -285,22 +381,38 @@
                       id="editVisPrivate"
                       value="private"
                     />
-                    <label class="form-check-label small" for="editVisPrivate">Privado</label>
+                    <label class="form-check-label small" for="editVisPrivate"
+                      >Privado</label
+                    >
                   </div>
                 </div>
               </div>
               <div class="mb-0">
-                <label for="editRankingDescription" class="form-label small fw-semibold text-secondary"
+                <label
+                  for="editRankingDescription"
+                  class="form-label small fw-semibold text-secondary"
                   >Descrição</label
                 >
-                <textarea class="form-control form-control-sm" id="editRankingDescription" rows="3"></textarea>
+                <textarea
+                  class="form-control form-control-sm"
+                  id="editRankingDescription"
+                  rows="3"
+                ></textarea>
               </div>
             </div>
-            <div class="modal-footer border-top border-light-subtle bg-light rounded-bottom-4">
-              <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">
+            <div
+              class="modal-footer border-top border-light-subtle bg-light rounded-bottom-4"
+            >
+              <button
+                type="button"
+                class="btn btn-outline-secondary btn-sm"
+                data-bs-dismiss="modal"
+              >
                 Cancelar
               </button>
-              <button type="submit" class="btn btn-brand btn-sm px-3">Salvar Alterações</button>
+              <button type="submit" class="btn btn-brand btn-sm px-3">
+                Salvar Alterações
+              </button>
             </div>
           </form>
         </div>
@@ -308,22 +420,40 @@
     </div>
 
     <!-- Edit Track Modal -->
-    <div class="modal fade" id="editTrackModal" tabindex="-1" aria-hidden="true">
+    <div
+      class="modal fade"
+      id="editTrackModal"
+      tabindex="-1"
+      aria-hidden="true"
+    >
       <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content rounded-4 border-0 shadow">
-          <div class="modal-header border-bottom border-light-subtle bg-light rounded-top-4">
+          <div
+            class="modal-header border-bottom border-light-subtle bg-light rounded-top-4"
+          >
             <h2 class="modal-title fw-bold text-dark fs-6">
-              <i class="bi bi-sliders text-brand me-1"></i> Editar Faixa no Ranking
+              <i class="bi bi-sliders text-brand me-1"></i> Editar Faixa no
+              Ranking
             </h2>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Fechar"
+            ></button>
           </div>
           <form id="editTrackForm" novalidate>
             <input type="hidden" id="editTrackId" />
             <div class="modal-body p-4">
-              <p class="fw-bold text-dark small mb-3" id="editTrackTitleLabel"></p>
+              <p
+                class="fw-bold text-dark small mb-3"
+                id="editTrackTitleLabel"
+              ></p>
               <div class="row g-2 mb-3">
                 <div class="col-6">
-                  <label for="editTrackPosition" class="form-label small fw-semibold text-secondary"
+                  <label
+                    for="editTrackPosition"
+                    class="form-label small fw-semibold text-secondary"
                     >Posição *</label
                   >
                   <input
@@ -336,7 +466,9 @@
                   />
                 </div>
                 <div class="col-6">
-                  <label for="editTrackScore" class="form-label small fw-semibold text-secondary"
+                  <label
+                    for="editTrackScore"
+                    class="form-label small fw-semibold text-secondary"
                     >Nota (1.0 - 10.0) *</label
                   >
                   <input
@@ -351,7 +483,9 @@
                 </div>
               </div>
               <div class="mb-3">
-                <label for="editTrackTier" class="form-label small fw-semibold text-secondary"
+                <label
+                  for="editTrackTier"
+                  class="form-label small fw-semibold text-secondary"
                   >Classificação</label
                 >
                 <select id="editTrackTier" class="form-select form-select-sm">
@@ -363,23 +497,44 @@
                 </select>
               </div>
               <div class="form-check mb-3">
-                <input class="form-check-input" type="checkbox" id="editTrackFeatured" />
-                <label class="form-check-label small text-secondary" for="editTrackFeatured">
+                <input
+                  class="form-check-input"
+                  type="checkbox"
+                  id="editTrackFeatured"
+                />
+                <label
+                  class="form-check-label small text-secondary"
+                  for="editTrackFeatured"
+                >
                   Destacar faixa favorita
                 </label>
               </div>
               <div class="mb-0">
-                <label for="editTrackNotes" class="form-label small fw-semibold text-secondary"
+                <label
+                  for="editTrackNotes"
+                  class="form-label small fw-semibold text-secondary"
                   >Anotações</label
                 >
-                <textarea class="form-control form-control-sm" id="editTrackNotes" rows="2"></textarea>
+                <textarea
+                  class="form-control form-control-sm"
+                  id="editTrackNotes"
+                  rows="2"
+                ></textarea>
               </div>
             </div>
-            <div class="modal-footer border-top border-light-subtle bg-light rounded-bottom-4">
-              <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">
+            <div
+              class="modal-footer border-top border-light-subtle bg-light rounded-bottom-4"
+            >
+              <button
+                type="button"
+                class="btn btn-outline-secondary btn-sm"
+                data-bs-dismiss="modal"
+              >
                 Cancelar
               </button>
-              <button type="submit" class="btn btn-brand btn-sm px-3">Salvar</button>
+              <button type="submit" class="btn btn-brand btn-sm px-3">
+                Salvar
+              </button>
             </div>
           </form>
         </div>
@@ -397,7 +552,10 @@
       >
         <div class="d-flex">
           <div class="toast-body d-flex align-items-center gap-2">
-            <i id="appToastIcon" class="bi bi-check-circle-fill text-success fs-5"></i>
+            <i
+              id="appToastIcon"
+              class="bi bi-check-circle-fill text-success fs-5"
+            ></i>
             <div id="appToastMessage">Operação concluída.</div>
           </div>
           <button

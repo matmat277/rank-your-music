@@ -10,14 +10,14 @@ const PHONE_REGEX = /^\(\d{2}\)\s?\d{4,5}-\d{4}$/;
  * Valida se o e-mail informado tem formato válido via REGEX.
  */
 function isValidEmail(email) {
-  return EMAIL_REGEX.test(String(email || '').trim());
+  return EMAIL_REGEX.test(String(email || "").trim());
 }
 
 /**
  * Valida formato opcional de telefone mascarado: (00) 00000-0000 ou (00) 0000-0000.
  */
 function isValidPhone(phone) {
-  const trimmed = String(phone || '').trim();
+  const trimmed = String(phone || "").trim();
   if (!trimmed) return true;
   return PHONE_REGEX.test(trimmed);
 }
@@ -26,21 +26,21 @@ function isValidPhone(phone) {
  * Valida se a senha atende ao requisito mínimo de 8 caracteres.
  */
 function isValidPassword(password) {
-  return String(password || '').length >= 8;
+  return String(password || "").length >= 8;
 }
 
 /**
  * Valida se um texto obrigatório não está vazio após trim.
  */
 function isRequired(value) {
-  return String(value || '').trim().length > 0;
+  return String(value || "").trim().length > 0;
 }
 
 /**
  * Valida se o nome tem entre 2 e 100 caracteres.
  */
 function isValidName(name) {
-  const trimmed = String(name || '').trim();
+  const trimmed = String(name || "").trim();
   return trimmed.length >= 2 && trimmed.length <= 100;
 }
 
@@ -59,19 +59,23 @@ function showFieldError(inputId, message) {
   const input = document.getElementById(inputId);
   if (!input) return;
 
-  const container = input.closest('.mb-2, .mb-3, .form-check, .position-relative') || input.parentElement;
-  const existing = container.querySelector(`.field-error[data-for="${inputId}"]`);
+  const container =
+    input.closest(".mb-2, .mb-3, .form-check, .position-relative") ||
+    input.parentElement;
+  const existing = container.querySelector(
+    `.field-error[data-for="${inputId}"]`,
+  );
   if (existing) existing.remove();
 
   if (message) {
-    input.classList.add('is-invalid');
-    const errorDiv = document.createElement('div');
-    errorDiv.className = 'field-error invalid-feedback d-block';
+    input.classList.add("is-invalid");
+    const errorDiv = document.createElement("div");
+    errorDiv.className = "field-error invalid-feedback d-block";
     errorDiv.dataset.for = inputId;
     errorDiv.textContent = message;
     container.appendChild(errorDiv);
   } else {
-    input.classList.remove('is-invalid');
+    input.classList.remove("is-invalid");
   }
 }
 
@@ -81,8 +85,10 @@ function showFieldError(inputId, message) {
 function clearFormErrors(containerId) {
   const container = document.getElementById(containerId);
   if (!container) return;
-  container.querySelectorAll('.is-invalid').forEach((el) => el.classList.remove('is-invalid'));
-  container.querySelectorAll('.field-error').forEach((el) => el.remove());
+  container
+    .querySelectorAll(".is-invalid")
+    .forEach((el) => el.classList.remove("is-invalid"));
+  container.querySelectorAll(".field-error").forEach((el) => el.remove());
 }
 
 export {
