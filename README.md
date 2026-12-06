@@ -17,11 +17,11 @@ Para entender as regras de negócio, o escopo e a arquitetura técnica da aplica
 
 ## 🎨 Design
 
-🎨 Design System - Identidade visual
+🎨 Design System - [Identidade visual](./docs/design-system.md)
 
 🖼️ Protótipo no Figma - [Telas interativas da aplicação.](https://www.figma.com/proto/nHBtWB00QHD7x9OkE3OnWS/Rank-your-music?node-id=8-412&t=8w7p30jVC8LTuLHp-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=8%3A412&show-proto-sidebar=1)
 
-🌐 Site em Produção - GitHub Pages
+## 🌐 Site em Produção - GitHub Pages
 
 ## 💻 Tecnologias e Dependências
 
@@ -71,3 +71,13 @@ Para entender as regras de negócio, o escopo e a arquitetura técnica da aplica
 - [ ] ID 22 - Realiza requisições assíncronas para uma API fake (ex.: JSON Server) para persistir dados de um formulário.
 - [ ] ID 23 - Realiza requisições assíncronas para uma API fake para exibir dados na página.
 - [ ] ID 24 - Realiza requisições assíncronas para APIs públicas reais (OpenWeather, ViaCEP etc.), exibindo os dados e tratando erros.
+
+## 🚀 Manual de execução
+
+- Clonar o repositório com `git clone` (a branch `main` tem a versão mais recente)
+- Abrir a pasta do projeto no editor Visual Studio Code (VS Code)
+- Abrir um terminal no VS Code, apontando para a pasta raiz do projeto
+- Instalar as dependências contidas no `package.json`
+  - Comando: `npm i`
+
+## 📱 Telas da aplicação
