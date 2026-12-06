@@ -9,8 +9,8 @@ A aplicação utiliza o **JSON Server** como API local simulada para os dados pr
 ## 1. Stack Tecnológica e Versões
 
 - **Framework CSS:** Bootstrap v5.3.8.
-- **Preprocessador CSS:** Sass/SCSS v1.85.0+.
-- **JavaScript:** ES6+ Vanilla JS + jQuery v3.7.1.
+- **Preprocessador CSS:** Nenhum (utiliza CSS puro com variáveis customizadas em `:root`).
+- **JavaScript:** ES6+ Vanilla JS + jQuery v4.0.0 (declarado como dependência no `package.json`; sua utilização funcional pertence à Entrega 3).
 - **API Fake Local:** JSON Server.
 - **API pública externa:** MusicBrainz API Web Service v2 + Cover art Archive API (Associada a Musicbrainz MBIDs)
 

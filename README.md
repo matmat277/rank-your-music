@@ -4,7 +4,7 @@ Website de listagem de músicas por ordem de preferência própria do usuário.
 
 ## Autor: Mateus Neckel de Faveri
 
-O frontend da aplicação foi desenvolvido com HTML, CSS e JavaScript e o backend foi simulado pela implementação de uma API Fake, usando o JSON Server.
+O frontend da aplicação foi desenvolvido com HTML, CSS e JavaScript. A persistência de dados via JSON Server e a integração com APIs públicas pertencem à etapa futura do projeto.
 
 ## 📚 Documentação do Projeto
 
@@ -21,15 +21,15 @@ Para entender as regras de negócio, o escopo e a arquitetura técnica da aplica
 
 🖼️ Protótipo no Figma - [Telas interativas da aplicação.](https://www.figma.com/proto/nHBtWB00QHD7x9OkE3OnWS/Rank-your-music?node-id=8-412&t=8w7p30jVC8LTuLHp-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=8%3A412&show-proto-sidebar=1)
 
-## 🌐 Site em Produção - GitHub Pages
+## 🌐 Site em Produção - GitHub Pages (A partir da Entrega 3)
 
 ## 💻 Tecnologias e Dependências
 
 - Framework CSS: Bootstrap (Grid responsivo, utilitários de layout e componentes JS nativos, além de ser o framework mais usado do mundo).
 - Preprocessador CSS: Nenhum (utiliza CSS puro com variáveis customizadas em `:root` para o Design System).
-- JavaScript: ES6+ Vanilla JS + jQuery (Utilizads em conjunto para a manipulação dinâmica do DOM, controle de fluxo do formulário multi-etapas, gerenciamento de modais e requisições assincronas).
-- API Fake Local: JSON server (Empregado como API Fake local para simular a persistência de dados dos cadastros de usuários e suas preferências táticas na coleção `user`).
-- API externa pública: MusicBrainz + Cover art Archive (API para coleta de dados ou informações sobre as músicas requisitadas, cover art é parte da API de MusicBrainz que somente localiza imagem do álbum/música).
+- JavaScript: ES6+ Vanilla JS. O jQuery está declarado como dependência no `package.json` (v4.0.0), mas sua utilização funcional pertence à Entrega 3.
+- API Fake Local: JSON Server (pertence à etapa futura do projeto; ainda não implementado).
+- API externa pública: MusicBrainz + Cover art Archive (pertence à etapa futura do projeto; ainda não implementado).
 
 ## ✅ Checklist | Indicadores de Desempenho (ID) dos Resultados de Aprendizagem (RA)
 
@@ -72,12 +72,31 @@ Para entender as regras de negócio, o escopo e a arquitetura técnica da aplica
 - [ ] ID 23 - Realiza requisições assíncronas para uma API fake para exibir dados na página.
 - [ ] ID 24 - Realiza requisições assíncronas para APIs públicas reais (OpenWeather, ViaCEP etc.), exibindo os dados e tratando erros.
 
-## 🚀 Manual de execução
+## 🚀 Instruções de execução
 
-- Clonar o repositório com `git clone` (a branch `main` tem a versão mais recente)
-- Abrir a pasta do projeto no editor Visual Studio Code (VS Code)
-- Abrir um terminal no VS Code, apontando para a pasta raiz do projeto
-- Instalar as dependências contidas no `package.json`
-  - Comando: `npm i`
+1. Clonar o repositório:
+   ```bash
+   git clone https://github.com/matmat277/rank-your-music.git
+   cd rank-your-music
+   ```
+2. Instalar as dependências:
+   ```bash
+   npm install
+   ```
+3. Abrir a aplicação com Live Server (VS Code):
+   - Abra a pasta `app/` no VS Code
+   - Clique com o botão direito sobre `index.html`
+   - Selecione "Open with Live Server"
 
 ## 📱 Telas da aplicação
+
+A aplicação possui quatro páginas:
+
+| Página | Desktop | Mobile |
+|--------|---------|--------|
+| `app/index.html` – Autenticação | (pendente) | (pendente) |
+| `app/search.html` – Busca e Adição | (pendente) | (pendente) |
+| `app/ranking-detail.html` – Detalhe do Ranking | (pendente) | (pendente) |
+| `app/dashboard.html` – Dashboard | (pendente) | (pendente) |
+
+*Capturas de tela em desktop e mobile devem ser adicionadas aqui para cada uma das quatro páginas acima.*
