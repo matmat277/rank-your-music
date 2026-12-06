@@ -8,8 +8,8 @@
   },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "server": "json-server --watch db.json --port 3000",
-    "dev": "concurrently \"npm run server\" \"npm start\""
+    "server": "json-server db.json --port 3000",
+    "start": "json-server db.json --port 3000 -s ."
   },
   "repository": {
     "type": "git",

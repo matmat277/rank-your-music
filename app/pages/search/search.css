@@ -1,0 +1,4 @@
+.search-result-card.selected {
+  border-color: var(--brand-teal-600) !important;
+  background-color: var(--brand-teal-50);
+}

@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rank Your Music - Autenticação</title>
+
+    <link
+      href="../../../node_modules/bootstrap/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="../../../node_modules/bootstrap-icons/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../style.css" />
+    <link rel="stylesheet" href="login.css" />
+  </head>
+
+  <body class="d-flex flex-column min-vh-100 bg-light">
+    <header class="w-100 bg-white border-bottom border-light-subtle py-3 px-4 px-md-5">
+      <div class="container-fluid d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center gap-4">
+          <a href="index.html" class="d-flex align-items-center gap-2 text-decoration-none">
+            <div class="navbar-brand-logo">
+              <i class="bi bi-disc-fill"></i>
+            </div>
+            <div class="d-flex flex-column">
+              <span class="fw-bold fs-6 text-dark lh-1">Rank Your Music</span>
+              <span
+                class="text-uppercase fw-semibold text-brand"
+                style="font-size: 10px; letter-spacing: 0.5px"
+                >Academic Edition</span
+              >
+            </div>
+          </a>
+
+          <p class="d-none d-md-block ps-4 border-start border-secondary-subtle text-muted small mb-0">
+            Organize, avalie e classifique suas músicas favoritas com persistência local.
+          </p>
+        </div>
+
+        <span class="badge rounded-pill bg-brand-soft text-brand border border-brand-subtle py-2 px-3 small">
+          <i class="bi bi-database-check me-1"></i> JSON Server + MusicBrainz
+        </span>
+      </div>
+    </header>
+
+    <main class="flex-grow-1 d-flex align-items-center justify-content-center px-3 py-5">
+      <section class="w-100 auth-card bg-white p-4 p-sm-5" aria-labelledby="titulo-acesso">
+        <div class="text-center mb-4">
+          <h1 class="h4 fw-bold text-dark mb-1" id="titulo-acesso">Acesse sua coleção</h1>
+          <p class="text-muted small mb-0">
+            Entre ou crie uma conta para gerenciar seus rankings musicais.
+          </p>
+        </div>
+
+        <ul
+          class="nav nav-pills nav-fill p-1 bg-light rounded-3 mb-4 auth-nav-pills"
+          id="authTab"
+          role="tablist"
+        >
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link active"
+              id="login-tab"
+              data-bs-toggle="pill"
+              data-bs-target="#login-panel"
+              type="button"
+              role="tab"
+              aria-controls="login-panel"
+              aria-selected="true"
+            >
+              <i class="bi bi-box-arrow-in-right me-1"></i> Entrar
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link"
+              id="register-tab"
+              data-bs-toggle="pill"
+              data-bs-target="#register-panel"
+              type="button"
+              role="tab"
+              aria-controls="register-panel"
+              aria-selected="false"
+            >
+              <i class="bi bi-person-plus me-1"></i> Criar Conta
+            </button>
+          </li>
+        </ul>
+
+        <div
+          class="alert alert-light border border-brand-subtle d-flex align-items-start gap-2 py-2 px-3 small rounded-3 mb-3"
+          role="note"
+        >
+          <i class="bi bi-info-circle-fill text-brand fs-6 flex-shrink-0 mt-1"></i>
+          <div class="text-secondary mb-0" style="font-size: 12px">
+            <strong>Ambiente acadêmico local:</strong> A autenticação consulta o
+            <code>db.json</code> via JSON Server (não indicada para produção).
+            Conta demo: <code>julian.reydelmusica@server.com</code> / <code>secretPass1234#</code>.
+          </div>
+        </div>
+
+        <div class="tab-content" id="authTabContent">
+          <!-- TAB 1: LOGIN -->
+          <div
+            class="tab-pane fade show active"
+            id="login-panel"
+            role="tabpanel"
+            aria-labelledby="login-tab"
+          >
+            <form id="loginForm" novalidate>
+              <div class="mb-3">
+                <label for="login-username" class="form-label small fw-semibold text-secondary"
+                  >E-mail</label
+                >
+                <div class="input-group">
+                  <input
+                    type="email"
+                    class="form-control form-control-sm py-2"
+                    id="login-username"
+                    value="julian.reydelmusica@server.com"
+                    required
+                    placeholder="seu.email@exemplo.com"
+                  />
+                  <span class="input-group-text bg-white text-muted"
+                    ><i class="bi bi-envelope"></i
+                  ></span>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="login-password" class="form-label small fw-semibold text-secondary"
+                  >Senha</label
+                >
+                <div class="input-group">
+                  <input
+                    type="password"
+                    class="form-control form-control-sm py-2 font-monospace"
+                    id="login-password"
+                    value="secretPass1234#"
+                    required
+                    minlength="8"
+                    placeholder="Mínimo 8 caracteres"
+                  />
+                  <button
+                    class="btn btn-outline-secondary"
+                    type="button"
+                    id="togglePasswordBtn"
+                    title="Mostrar/ocultar senha"
+                  >
+                    <i class="bi bi-eye" id="togglePasswordIcon"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" id="rememberMe" checked />
+                <label class="form-check-label small text-muted" for="rememberMe">
+                  Manter sessão conectada neste navegador
+                </label>
+              </div>
+
+              <button
+                type="submit"
+                class="btn btn-brand w-100 py-2 d-flex align-items-center justify-content-center gap-2 shadow-sm"
+              >
+                <span>Entrar no Rank Your Music</span>
+                <i class="bi bi-arrow-right"></i>
+              </button>
+            </form>
+          </div>
+
+          <!-- TAB 2: REGISTER -->
+          <div
+            class="tab-pane fade"
+            id="register-panel"
+            role="tabpanel"
+            aria-labelledby="register-tab"
+          >
+            <form id="registerForm" novalidate>
+              <div class="mb-2">
+                <label for="reg-name" class="form-label small fw-semibold text-secondary"
+                  >Nome Completo *</label
+                >
+                <input
+                  type="text"
+                  class="form-control form-control-sm py-2"
+                  id="reg-name"
+                  placeholder="Ex: Maria Silva"
+                  required
+                  minlength="2"
+                  maxlength="100"
+                />
+              </div>
+
+              <div class="mb-2">
+                <label for="reg-email" class="form-label small fw-semibold text-secondary"
+                  >E-mail *</label
+                >
+                <input
+                  type="email"
+                  class="form-control form-control-sm py-2"
+                  id="reg-email"
+                  placeholder="seu.email@exemplo.com"
+                  required
+                  pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
+                />
+              </div>
+
+              <div class="mb-2">
+                <label for="reg-phone" class="form-label small fw-semibold text-secondary"
+                  >Telefone (opcional)</label
+                >
+                <input
+                  type="tel"
+                  class="form-control form-control-sm py-2"
+                  id="reg-phone"
+                  placeholder="(00) 00000-0000"
+                  maxlength="15"
+                />
+              </div>
+
+              <div class="mb-2">
+                <label for="reg-password" class="form-label small fw-semibold text-secondary"
+                  >Senha *</label
+                >
+                <input
+                  type="password"
+                  class="form-control form-control-sm py-2"
+                  id="reg-password"
+                  placeholder="Mínimo 8 caracteres"
+                  required
+                  minlength="8"
+                />
+              </div>
+
+              <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" id="acceptTerms" required checked />
+                <label class="form-check-label small text-muted" for="acceptTerms">
+                  Concordo com os termos acadêmicos de demonstração local.
+                </label>
+              </div>
+
+              <button
+                type="submit"
+                class="btn btn-brand w-100 py-2 d-flex align-items-center justify-content-center gap-2 shadow-sm"
+              >
+                <span>Criar Minha Conta</span>
+                <i class="bi bi-check2-circle"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer py-3 px-4 px-md-5">
+      <div class="container-fluid d-flex flex-column flex-sm-row align-items-center justify-content-between gap-2">
+        <div class="d-flex align-items-center gap-2">
+          <span class="fw-bold text-dark">Rank Your Music</span>
+          <span>•</span>
+          <span>&copy; 2026 Rank Your Music. Projeto acadêmico de listagem musical.</span>
+        </div>
+        <div class="text-muted small">JSON Server local • MusicBrainz API</div>
+      </div>
+    </footer>
+
+    <script src="../../../node_modules/jquery/dist/jquery.min.js"></script>
+    <script src="../../../node_modules/jquery-mask-plugin/dist/jquery.mask.min.js"></script>
+    <script src="../../../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="./login.js"></script>
+  </body>
+</html>

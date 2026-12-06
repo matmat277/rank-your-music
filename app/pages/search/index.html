@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pesquisar Músicas - Rank Your Music</title>
+
+    <link
+      href="../../../node_modules/bootstrap/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="../../../node_modules/bootstrap-icons/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../style.css" />
+    <link rel="stylesheet" href="search.css" />
+  </head>
+
+  <body class="d-flex flex-column min-vh-100">
+    <div id="app-header"></div>
+
+    <!-- Context Alert Banner -->
+    <div class="bg-brand-soft border-bottom border-brand-subtle py-2 px-3">
+      <div
+        class="container-xl d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between gap-1 small text-brand"
+      >
+        <div class="d-flex align-items-center gap-2">
+          <span
+            class="badge rounded-circle bg-brand text-white p-1 d-inline-flex align-items-center justify-content-center"
+            style="width: 18px; height: 18px"
+          >
+            <i class="bi bi-check" style="font-size: 12px"></i>
+          </span>
+          <span id="contextRankingText">Carregando rankings do usuário...</span>
+        </div>
+        <a
+          id="contextRankingLink"
+          href="../dashboard/index.html"
+          class="text-brand fw-semibold text-decoration-underline small d-inline-flex align-items-center gap-1"
+        >
+          <span>Visualizar ranking de destino</span>
+          <i class="bi bi-arrow-up-right small"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Search Header Section -->
+    <section class="bg-white border-bottom border-light-subtle py-4 px-3 shadow-sm">
+      <div class="container-xl">
+        <h1 class="h4 fw-bold text-dark mb-1 text-fluid-md">Pesquisa Musical (MusicBrainz)</h1>
+        <p class="text-muted small mb-3">
+          Pesquise músicas e lançamentos reais na API pública da MusicBrainz e adicione aos seus rankings.
+        </p>
+
+        <form id="musicSearchForm" novalidate>
+          <div class="row g-2 align-items-stretch">
+            <div class="col-12 col-md-8 col-lg-9">
+              <div class="position-relative">
+                <input
+                  type="text"
+                  id="searchInput"
+                  class="form-control form-control-sm py-2 ps-4 pe-5 rounded-3 border-light-subtle"
+                  placeholder="Digite o nome de uma música ou artista (ex: Daft Punk, Radiohead, Legião Urbana)..."
+                  required
+                  minlength="2"
+                />
+                <i
+                  class="bi bi-search position-absolute top-50 start-0 translate-middle-y ms-2 text-muted small"
+                ></i>
+                <button
+                  id="clearSearchBtn"
+                  class="btn btn-sm btn-link position-absolute top-50 end-0 translate-middle-y me-2 text-muted p-0"
+                  type="button"
+                  title="Limpar busca"
+                >
+                  <i class="bi bi-x-circle-fill"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-4 col-lg-3">
+              <button
+                id="searchBtn"
+                class="btn btn-brand btn-sm py-2 w-100 rounded-3 d-flex align-items-center justify-content-center gap-2 shadow-sm"
+                type="submit"
+              >
+                <i class="bi bi-search"></i>
+                <span>Pesquisar</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap align-items-center gap-3 mt-3 small text-muted">
+            <span class="fw-semibold text-dark">Tipo de busca:</span>
+            <div class="form-check form-check-inline mb-0">
+              <input
+                class="form-check-input"
+                type="radio"
+                name="searchType"
+                id="searchTypeRecording"
+                value="recording"
+                checked
+              />
+              <label class="form-check-label" for="searchTypeRecording">
+                Músicas (Recordings)
+              </label>
+            </div>
+            <div class="form-check form-check-inline mb-0">
+              <input
+                class="form-check-input"
+                type="radio"
+                name="searchType"
+                id="searchTypeRelease"
+                value="release"
+              />
+              <label class="form-check-label" for="searchTypeRelease">
+                Álbuns / Lançamentos (Releases)
+              </label>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <main class="flex-grow-1 container-xl py-4">
+      <div class="row g-4 align-items-start">
+        <!-- LEFT COLUMN: Search Results -->
+        <section class="col-12 col-lg-7">
+          <div
+            class="d-flex align-items-center justify-content-between pb-2 mb-3 border-bottom border-light-subtle"
+          >
+            <h2 class="small fw-bold text-muted text-uppercase mb-0" style="letter-spacing: 0.5px">
+              Resultados da MusicBrainz
+              <span class="text-brand fw-bolder" id="resultsCountLabel">(0 itens)</span>
+            </h2>
+          </div>
+
+          <div id="searchResultsList">
+            <div class="custom-card p-4 text-center text-muted small">
+              <i class="bi bi-music-note-list fs-3 text-brand d-block mb-2"></i>
+              Digite o nome de uma música ou artista acima e clique em <strong>Pesquisar</strong>.
+            </div>
+          </div>
+        </section>
+
+        <!-- RIGHT COLUMN: Add to Ranking Sidebar -->
+        <aside class="col-12 col-lg-5">
+          <section class="custom-card overflow-hidden mb-4 border-brand-subtle">
+            <div class="bg-brand text-white p-3 d-flex align-items-center justify-content-between">
+              <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-list-ol"></i>
+                <h2 class="h6 fw-bold mb-0 text-white">Adicionar ao Ranking</h2>
+              </div>
+              <span class="badge bg-light text-brand fw-semibold" id="selectionBadge">
+                Nenhum item
+              </span>
+            </div>
+
+            <form id="addTrackForm" class="p-3 p-sm-4" novalidate>
+              <div class="mb-3">
+                <label for="targetRankingSelect" class="form-label small fw-semibold text-secondary"
+                  >Ranking de Destino *</label
+                >
+                <select id="targetRankingSelect" class="form-select form-select-sm py-2" required>
+                  <option value="">Carregando seus rankings...</option>
+                </select>
+              </div>
+
+              <!-- Selected Item Preview -->
+              <div
+                class="bg-light border border-light-subtle rounded-3 p-2 d-flex align-items-start gap-2 mb-3"
+              >
+                <img
+                  id="sidebarAlbumThumb"
+                  src="../../../assets/img/default-cover.svg"
+                  alt="Prévia da capa"
+                  class="album-art-sm flex-shrink-0"
+                />
+                <div class="min-w-0 flex-grow-1">
+                  <h3 id="sidebarAlbumTitle" class="small fw-bold text-dark text-truncate mb-0">
+                    Selecione uma música nos resultados
+                  </h3>
+                  <p id="sidebarAlbumArtist" class="text-muted small mb-1" style="font-size: 11px">
+                    Clique em "Selecionar" em qualquer resultado à esquerda
+                  </p>
+                </div>
+              </div>
+
+              <!-- Rating Input -->
+              <div class="mb-3">
+                <div class="d-flex align-items-center justify-content-between mb-1">
+                  <label
+                    for="ratingRange"
+                    class="form-label small fw-semibold text-secondary mb-0"
+                    >Sua Nota</label
+                  >
+                  <span id="ratingDisplay" class="score-badge-sm">8.5 / 10.0</span>
+                </div>
+                <input
+                  type="range"
+                  class="form-range"
+                  id="ratingRange"
+                  min="1.0"
+                  max="10.0"
+                  step="0.1"
+                  value="8.5"
+                />
+              </div>
+
+              <!-- Position & Tier -->
+              <div class="row g-2 mb-3">
+                <div class="col-6">
+                  <label for="rankPosition" class="form-label small fw-semibold text-secondary"
+                    >Posição na Lista *</label
+                  >
+                  <div class="input-group input-group-sm">
+                    <span class="input-group-text bg-light text-muted fw-bold">#</span>
+                    <input
+                      type="number"
+                      id="rankPosition"
+                      class="form-control fw-bold"
+                      min="1"
+                      max="500"
+                      value="1"
+                      required
+                    />
+                  </div>
+                </div>
+                <div class="col-6">
+                  <label for="tierSelect" class="form-label small fw-semibold text-secondary"
+                    >Classificação</label
+                  >
+                  <select id="tierSelect" class="form-select form-select-sm">
+                    <option value="S - Lendário">S - Lendário</option>
+                    <option value="A - Essencial" selected>A - Essencial</option>
+                    <option value="B - Excelente">B - Excelente</option>
+                    <option value="C - Notável">C - Notável</option>
+                    <option value="D - Regular">D - Regular</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" id="featuredTrackCheck" />
+                <label class="form-check-label small text-secondary" for="featuredTrackCheck">
+                  Destacar como faixa favorita deste ranking
+                </label>
+              </div>
+
+              <div class="mb-3">
+                <label for="reviewNotes" class="form-label small fw-semibold text-secondary"
+                  >Anotações (Opcional)</label
+                >
+                <textarea
+                  class="form-control form-control-sm"
+                  id="reviewNotes"
+                  rows="2"
+                  maxlength="300"
+                  placeholder="Motivo da posição ou comentário sobre a música..."
+                ></textarea>
+              </div>
+
+              <div class="d-flex align-items-center gap-2 pt-1">
+                <button
+                  id="confirmAddBtn"
+                  class="btn btn-brand btn-sm flex-grow-1 py-2 d-inline-flex align-items-center justify-content-center gap-2 shadow-sm"
+                  type="submit"
+                  disabled
+                >
+                  <i class="bi bi-check2-circle"></i>
+                  <span>Confirmar e Adicionar</span>
+                </button>
+                <a
+                  id="cancelToDetailLink"
+                  href="../dashboard/index.html"
+                  class="btn btn-outline-secondary btn-sm py-2 px-3"
+                >
+                  Voltar
+                </a>
+              </div>
+            </form>
+          </section>
+
+          <!-- Target Ranking Queue Preview -->
+          <section class="custom-card p-3">
+            <div
+              class="d-flex align-items-center justify-content-between pb-2 border-bottom border-light-subtle mb-2"
+            >
+              <h3 class="h6 fw-bold text-dark mb-0" id="queueTitle">Fila do Ranking</h3>
+              <span class="badge bg-brand-soft text-brand fw-semibold" id="queueCountBadge">
+                0 faixas
+              </span>
+            </div>
+
+            <ol id="queuePreviewList" class="list-group list-group-flush small">
+              <li class="list-group-item px-0 py-2 text-muted">Nenhuma faixa neste ranking ainda.</li>
+            </ol>
+
+            <div
+              class="pt-2 mt-2 border-top border-light-subtle d-flex align-items-center justify-content-between small"
+            >
+              <a id="queueViewAllLink" href="../dashboard/index.html" class="text-brand fw-semibold text-decoration-none">
+                Ver ranking completo &rarr;
+              </a>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <!-- Reusable Toast -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3 z-3">
+      <div
+        id="appToast"
+        class="toast align-items-center text-bg-dark border-0 shadow-lg rounded-3"
+        role="alert"
+        aria-live="assertive"
+        aria-atomic="true"
+      >
+        <div class="d-flex">
+          <div class="toast-body d-flex align-items-center gap-2">
+            <i id="appToastIcon" class="bi bi-check-circle-fill text-success fs-5"></i>
+            <div id="appToastMessage">Música adicionada ao ranking!</div>
+          </div>
+          <button
+            type="button"
+            class="btn-close btn-close-white me-2 m-auto"
+            data-bs-dismiss="toast"
+            aria-label="Fechar"
+          ></button>
+        </div>
+      </div>
+    </div>
+
+    <div id="app-footer"></div>
+
+    <script src="../../../node_modules/jquery/dist/jquery.min.js"></script>
+    <script src="../../../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="./search.js"></script>
+  </body>
+</html>

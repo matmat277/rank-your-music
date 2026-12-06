@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Rank Your Music - Stylesheet (Bootstrap 5.3 Integration)
+   Rank Your Music - Estilos Globais (Design System + Bootstrap 5.3)
    ========================================================================== */
 
 :root {
@@ -36,7 +36,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Custom Scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -55,7 +54,7 @@ body {
   background: #94a3b8;
 }
 
-/* Brand Button Styles */
+/* Brand Buttons */
 .btn-brand {
   background-color: var(--brand-teal-800);
   border-color: var(--brand-teal-800);
@@ -108,7 +107,7 @@ body {
   border-color: var(--brand-teal-200) !important;
 }
 
-/* Navigation Bar Polish */
+/* Navigation Bar */
 .navbar-brand-logo {
   width: 34px;
   height: 34px;
@@ -170,7 +169,7 @@ body {
   transform: translateY(-2px);
 }
 
-/* Album Art Thumbnails, ID 9*/
+/* Album Art Thumbnails (ID 09) */
 .album-art-sm {
   width: 48px;
   height: 48px;
@@ -221,15 +220,7 @@ body {
   font-size: 0.85rem;
 }
 
-/* Badges */
-.badge-pill-custom {
-  font-size: 0.72rem;
-  font-weight: 600;
-  padding: 0.28rem 0.65rem;
-  border-radius: 999px;
-}
-
-/* Track list item in ranking detail */
+/* Track list item */
 .track-item {
   background: #ffffff;
   border: 1px solid #e2e8f0;
@@ -257,47 +248,7 @@ body {
   line-height: 1;
 }
 
-/* Distribution Bars */
-.chart-bar-container {
-  height: 80px;
-  display: flex;
-  align-items: flex-end;
-  gap: 0.5rem;
-  border-bottom: 1px solid #f1f5f9;
-  padding-bottom: 4px;
-}
-
-.chart-bar {
-  flex: 1;
-  border-radius: 4px 4px 0 0;
-  transition: height 0.4s ease;
-}
-
-/* Auth Card Styles */
-.auth-card {
-  max-width: 440px;
-  margin: 0 auto;
-  border-radius: 1.2rem;
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
-  border: 1px solid rgba(226, 232, 240, 0.9);
-}
-
-.auth-nav-pills .nav-link {
-  color: #64748b;
-  font-size: 0.82rem;
-  font-weight: 600;
-  border-radius: 0.5rem;
-  padding: 0.5rem 0.75rem;
-  transition: all 0.15s ease;
-}
-
-.auth-nav-pills .nav-link.active {
-  background-color: #ffffff;
-  color: var(--text-primary);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.07);
-}
-
-/* Footer polish */
+/* Footer */
 .site-footer {
   margin-top: auto;
   background-color: #ffffff;
@@ -306,11 +257,7 @@ body {
   color: #64748b;
 }
 
-/* ==========================================================================
-   ID 03 - CSS Grid responsivo puro (sem framework)
-   Layout com CSS Grid que se adapta a diferentes tamanhos de tela.
-   ========================================================================== */
-
+/* ID 03 - CSS Grid responsivo puro */
 .css-grid {
   display: grid;
   gap: 1rem;
@@ -334,11 +281,7 @@ body {
   }
 }
 
-/* ==========================================================================
-   ID 08 - Tipografia responsiva com clamp()
-   Tamanhos de fonte fluidos que se ajustam ao viewport.
-   ========================================================================== */
-
+/* ID 08 - Tipografia responsiva com clamp() */
 .text-fluid-lg {
   font-size: clamp(1.5rem, 4vw + 0.5rem, 2.5rem) !important;
   line-height: 1.2;

@@ -4,7 +4,9 @@
       "id": "1",
       "name": "Julian Rey del Musica",
       "email": "julian.reydelmusica@server.com",
-      "password": "secretPass1234#"
+      "phone": "(11) 99999-0000",
+      "password": "secretPass1234#",
+      "createdAt": "2026-01-01T10:00:00.000Z"
     }
   ],
   "rankings": [
@@ -14,8 +16,9 @@
       "name": "All-Time Essential Electronic",
       "description": "IDM, minimal ambient, síntese modular e sistemas de som definitivos do final dos anos 90.",
       "visibility": "public",
-      "createdAt": "2026-01-10T10:00:00Z",
-      "updatedAt": "2026-01-10T10:00:00Z"
+      "category": "Eletrônica & IDM",
+      "createdAt": "2026-01-10T10:00:00.000Z",
+      "updatedAt": "2026-01-10T10:00:00.000Z"
     },
     {
       "id": "r2",
@@ -23,8 +26,9 @@
       "name": "2024 Heavy Rotation & Standouts",
       "description": "Art rock de vanguarda, chamber pop exploratório e lançamentos que dominaram as audições.",
       "visibility": "public",
-      "createdAt": "2026-02-15T10:00:00Z",
-      "updatedAt": "2026-02-15T10:00:00Z"
+      "category": "Rock & Alternativo",
+      "createdAt": "2026-02-15T10:00:00.000Z",
+      "updatedAt": "2026-02-15T10:00:00.000Z"
     },
     {
       "id": "r3",
@@ -32,8 +36,9 @@
       "name": "Late Night Ambient & Drone",
       "description": "Camadas contínuas de sintetizadores, ruídos de fita analógica e texturas geradas para madrugada.",
       "visibility": "private",
-      "createdAt": "2026-03-01T10:00:00Z",
-      "updatedAt": "2026-03-01T10:00:00Z"
+      "category": "Eletrônica & IDM",
+      "createdAt": "2026-03-01T10:00:00.000Z",
+      "updatedAt": "2026-03-01T10:00:00.000Z"
     },
     {
       "id": "r4",
@@ -41,46 +46,102 @@
       "name": "Post-Punk & No Wave Deep Dive",
       "description": "Guitarras angulares, precisão rítmica fria, linhas de baixo dub e gravações cruas de NY.",
       "visibility": "public",
-      "createdAt": "2026-03-10T10:00:00Z",
-      "updatedAt": "2026-03-10T10:00:00Z"
+      "category": "Rock & Alternativo",
+      "createdAt": "2026-03-10T10:00:00.000Z",
+      "updatedAt": "2026-03-10T10:00:00.000Z"
+    },
+    {
+      "userId": "1",
+      "name": "Mateus bangers",
+      "description": "",
+      "visibility": "public",
+      "category": "Geral",
+      "createdAt": "2026-12-06T22:26:46.143Z",
+      "updatedAt": "2026-12-06T22:29:56.082Z",
+      "id": "NDfFa3zRs2M"
     }
   ],
   "tracks": [
     {
       "id": "t1",
       "rankingId": "r1",
-      "title": "Selected Ambient Works 85-92",
+      "musicbrainzId": null,
+      "releaseMbid": null,
+      "title": "Xtal",
       "artist": "Aphex Twin",
+      "album": "Selected Ambient Works 85-92",
       "year": 1992,
       "label": "Apollo Records",
       "genre": "IDM / Ambient Techno",
+      "albumArt": "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=140&q=80",
+      "durationMs": 294000,
       "score": 9.8,
       "position": 1,
-      "albumArt": "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=140&q=80"
+      "tier": "S - Lendário",
+      "notes": "Faixa de abertura icônica do ambient techno.",
+      "featured": true,
+      "addedAt": "2026-01-10T10:05:00.000Z"
     },
     {
       "id": "t2",
       "rankingId": "r1",
-      "title": "Music Has the Right to Children",
+      "musicbrainzId": null,
+      "releaseMbid": null,
+      "title": "Roygbiv",
       "artist": "Boards of Canada",
+      "album": "Music Has the Right to Children",
       "year": 1998,
       "label": "Warp Records",
-      "genre": "Downtempo / Chillout / IDM",
+      "genre": "Downtempo / IDM",
+      "albumArt": "https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&w=140&q=80",
+      "durationMs": 151000,
       "score": 9.5,
       "position": 2,
-      "albumArt": "https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&w=140&q=80"
+      "tier": "S - Lendário",
+      "notes": "Linha de baixo analógica nostálgica.",
+      "featured": false,
+      "addedAt": "2026-01-10T10:10:00.000Z"
     },
     {
       "id": "t3",
       "rankingId": "r1",
-      "title": "Untrue",
+      "musicbrainzId": null,
+      "releaseMbid": null,
+      "title": "Archangel",
       "artist": "Burial",
+      "album": "Untrue",
       "year": 2007,
       "label": "Hyperdub",
       "genre": "Future Garage / Dubstep",
+      "albumArt": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=140&q=80",
+      "durationMs": 238000,
       "score": 9.4,
       "position": 3,
-      "albumArt": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=140&q=80"
+      "tier": "S - Lendário",
+      "notes": "Texturas urbanas e percussão sincopada.",
+      "featured": false,
+      "addedAt": "2026-01-10T10:15:00.000Z"
+    },
+    {
+      "rankingId": "NDfFa3zRs2M",
+      "musicbrainzId": "aa5ea42c-2a33-46a4-acb6-88b19a141695",
+      "releaseMbid": "2e6e877c-8a18-4257-bd58-f46e1b9d6d09",
+      "title": "rainier",
+      "artist": "sixwing",
+      "album": "my teeth will free you",
+      "year": 2025,
+      "label": null,
+      "genre": null,
+      "albumArt": "https://coverartarchive.org/release/2e6e877c-8a18-4257-bd58-f46e1b9d6d09/front-250",
+      "durationMs": 277000,
+      "score": 6.7,
+      "position": 1,
+      "tier": "B - Excelente",
+      "notes": "bababa",
+      "featured": false,
+      "addedAt": "2026-12-06T22:28:40.260Z",
+      "id": "o8725uLdVYc"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

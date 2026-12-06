@@ -1,0 +1,18 @@
+.dashboard-empty-thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 6px;
+  background-color: var(--brand-teal-50);
+  border: 1px dashed var(--brand-teal-200);
+  color: var(--brand-teal-800);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+}
+
+.filter-tab-btn.active {
+  background-color: var(--brand-teal-800);
+  border-color: var(--brand-teal-800);
+  color: #ffffff;
+}
