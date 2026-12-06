@@ -34,6 +34,13 @@ Critérios de Aceitação:
 
 US03 — Encerrar Sessão: Como um Usuário autenticado, quero encerrar minha sessão para impedir que outras pessoas utilizem minha conta no dispositivo.
 
+Critérios de Aceitação:
+
+- Dado que o usuário está autenticado, quando selecionar a opção de encerrar sessão, então o sistema deve finalizar sua sessão.
+- Dado que a sessão foi encerrada, quando o sistema concluir a operação, então deve remover os dados de autenticação da sessão e redirecionar o usuário para a tela de login.
+- Dado que o usuário encerrou a sessão, quando tentar acessar uma página restrita pelo endereço direto ou pelo botão Voltar do navegador, então o sistema deve impedir o acesso e solicitar uma nova autenticação.
+- Dado que o usuário encerrou a sessão, quando acessar novamente o sistema, então não deve ser considerado autenticado até realizar um novo login.
+
 ### 🏆 Épico 2: Gerenciamento de Rankings
 
 US04 — Criar Ranking: Como um Usuário, quero criar um ranking para organizar músicas de acordo com um determinado critério ou preferência.
@@ -46,6 +53,13 @@ Critérios de Aceitação:
 - Um ranking recém-criado deve poder receber músicas.
 
 US05 — Visualizar Meus Rankings: Como um Usuário, quero visualizar os rankings que criei para acessar e gerenciar minhas listas.
+
+Critérios de Aceitação:
+
+- Dado que o usuário está autenticado, quando acessar a área de seus rankings, então o sistema deve apresentar os rankings associados à sua conta.
+- Dado que existem rankings criados por diferentes usuários, quando o usuário visualizar sua lista, então devem ser apresentados somente os rankings de sua autoria.
+- Dado que o usuário ainda não criou nenhum ranking, quando acessar a área de seus rankings, então o sistema deve apresentar uma mensagem informando que não existem rankings cadastrados e orientar a criação de um.
+- Dado que a lista de rankings foi apresentada, quando o usuário selecionar um deles, então o sistema deve permitir o acesso à respectiva página de detalhes.
 
 US06 — Editar Ranking: Como um Usuário, quero editar as informações de um ranking para mantê-lo atualizado.
 
@@ -82,6 +96,15 @@ Critérios de Aceitação:
 - Uma mesma música não deve ser adicionada mais de uma vez ao mesmo ranking.
 
 US10 — Remover Música do Ranking: Como um Usuário, quero remover uma música do ranking para alterar seu conteúdo.
+
+Critérios de Aceitação:
+
+- Dado que o usuário está visualizando um ranking de sua autoria, quando selecionar a opção de remover uma música, então o sistema deve solicitar a confirmação da operação.
+- Dado que o usuário confirmou a remoção, quando a operação for concluída, então a música deve deixar de aparecer naquele ranking.
+- Dado que o usuário desistiu da remoção, quando cancelar a confirmação, então a música deve permanecer no ranking.
+- Dado que uma música foi removida, quando a lista for atualizada, então a ordem e a numeração das músicas restantes devem permanecer consistentes.
+- Dado que uma música foi removida de um ranking, quando o usuário consultar o catálogo ou outro ranking que contenha a mesma música, então ela deve continuar disponível nesses locais.
+- Dado que a remoção não pôde ser concluída, quando ocorrer uma falha na operação, então o sistema deve informar o usuário e manter a música na lista.
 
 US11 — Reordenar Músicas: Como um Usuário, quero alterar a posição das músicas dentro de um ranking para representar corretamente minhas preferências.
 
