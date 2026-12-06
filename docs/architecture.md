@@ -235,7 +235,7 @@ O exemplo acima utiliza identificadores apresentados na documentação de exempl
 
 ## 6. Design System
 
-O Design System do **Rank Your Music** é implementado com variáveis CSS customizadas definidas em `:root` no arquivo `files/page.css`. Todos os tokens de cores e tipografia são centralizados ali e reutilizados consistentemente em toda a aplicação.
+O Design System do **Rank Your Music** é implementado com variáveis CSS customizadas definidas em `:root` no arquivo `app/page.css`. Todos os tokens de cores e tipografia são centralizados ali e reutilizados consistentemente em toda a aplicação.
 
 ### Tokens de cor
 
