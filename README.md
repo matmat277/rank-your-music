@@ -72,10 +72,16 @@ Para entender as regras de negócio, o escopo e a arquitetura técnica da aplica
 - [x] ID 23 - Realiza requisições assíncronas para uma API fake para exibir dados na página.
 - [x] ID 24 - Realiza requisições assíncronas para APIs públicas reais (OpenWeather, ViaCEP etc.), exibindo os dados e tratando erros.
 
-![alt text](docs/screenshots/Dashboard.png)
+## Imagens do Site funcional
 
-![alt text](docs/screenshots/LoginScreen.png)
+- Dashboard
+  ![alt text](docs/screenshots/Dashboard.png)
 
-![alt text](docs/screenshots/RankingDetail.png)
+- Tela de Login
+  ![alt text](docs/screenshots/LoginScreen.png)
 
-![alt text](docs/screenshots/SearchScreen.png)
+- Detalhes do Ranking
+  ![alt text](docs/screenshots/RankingDetail.png)
+
+- Aba de pesquisa
+  ![alt text](docs/screenshots/SearchScreen.png)
