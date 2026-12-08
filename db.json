@@ -7,6 +7,22 @@
       "phone": "(11) 99999-0000",
       "password": "secretPass1234#",
       "createdAt": "2026-01-01T10:00:00.000Z"
+    },
+    {
+      "name": "mateuns",
+      "email": "asdnainudf@gmail.com",
+      "phone": "(42) 98827-1977",
+      "password": "rerasfdsfs",
+      "createdAt": "2026-12-08T13:25:59.126Z",
+      "id": "QPlAl_qECFQ"
+    },
+    {
+      "name": "sfsdsdffsd",
+      "email": "sdffsddsf@gmail.com",
+      "phone": "(42) 98827-1977",
+      "password": "sduifhbsiud",
+      "createdAt": "2026-12-08T13:26:31.325Z",
+      "id": "MdN4TxBrmls"
     }
   ],
   "rankings": [
@@ -59,6 +75,26 @@
       "createdAt": "2026-12-06T22:26:46.143Z",
       "updatedAt": "2026-12-06T22:29:56.082Z",
       "id": "NDfFa3zRs2M"
+    },
+    {
+      "userId": "1",
+      "name": "xd",
+      "description": "descrição",
+      "visibility": "public",
+      "category": "MPB & Brasileira",
+      "createdAt": "2026-12-08T13:21:12.533Z",
+      "updatedAt": "2026-12-08T13:21:23.045Z",
+      "id": "1r7sDqmgD4Q"
+    },
+    {
+      "userId": "MdN4TxBrmls",
+      "name": "brasil",
+      "description": "sdaads",
+      "visibility": "private",
+      "category": "MPB & Brasileira",
+      "createdAt": "2026-12-08T13:27:09.727Z",
+      "updatedAt": "2026-12-08T13:27:09.727Z",
+      "id": "GHz8bwqH_FU"
     }
   ],
   "tracks": [
@@ -141,6 +177,86 @@
       "featured": false,
       "addedAt": "2026-12-06T22:28:40.260Z",
       "id": "o8725uLdVYc"
+    },
+    {
+      "rankingId": "r1",
+      "musicbrainzId": "50faeb02-6bdd-435d-a562-f2c90407d00d",
+      "releaseMbid": "7f1dba68-c04d-439e-a2c2-bdde51d66d36",
+      "title": "daft punk",
+      "artist": "odaxelagnia",
+      "album": "Intensywnie Średnie Żarty Dla Gimbusów",
+      "year": 2016,
+      "label": null,
+      "genre": null,
+      "albumArt": "https://coverartarchive.org/release/7f1dba68-c04d-439e-a2c2-bdde51d66d36/front-250",
+      "durationMs": 10489,
+      "score": 8,
+      "position": 2,
+      "tier": "S - Lendário",
+      "notes": "",
+      "featured": false,
+      "addedAt": "2026-12-06T23:07:34.232Z",
+      "id": "6ml0TA6gGNM"
+    },
+    {
+      "rankingId": "NDfFa3zRs2M",
+      "musicbrainzId": "62b970c5-97cd-4cd2-aeee-fa32829d298f",
+      "releaseMbid": "9a695943-1e59-4ea5-a7ee-bef7949ecde8",
+      "title": "Sertanejo",
+      "artist": "Peão Carreiro & Praense",
+      "album": "Viola Minha Viola, Volume 1",
+      "year": 2005,
+      "label": null,
+      "genre": null,
+      "albumArt": "https://coverartarchive.org/release/9a695943-1e59-4ea5-a7ee-bef7949ecde8/front-250",
+      "durationMs": 207266,
+      "score": 8.5,
+      "position": 2,
+      "tier": "A - Essencial",
+      "notes": "",
+      "featured": false,
+      "addedAt": "2026-12-06T23:09:27.014Z",
+      "id": "CdM6St4e2Mw"
+    },
+    {
+      "rankingId": "1r7sDqmgD4Q",
+      "musicbrainzId": "c19cc268-1a0e-4e88-a18d-743fb9f0b0f3",
+      "releaseMbid": "c49b4d8c-b5b7-462f-9b15-96ec5a8842b6",
+      "title": "1nput This 2 Y0ur Spine",
+      "artist": "かめりあ",
+      "album": "Tera I/O",
+      "year": 2020,
+      "label": null,
+      "genre": "metal breaks",
+      "albumArt": "https://coverartarchive.org/release/c49b4d8c-b5b7-462f-9b15-96ec5a8842b6/front-250",
+      "durationMs": 319000,
+      "score": 9,
+      "position": 1,
+      "tier": "A - Essencial",
+      "notes": "",
+      "featured": false,
+      "addedAt": "2026-12-08T13:22:01.742Z",
+      "id": "6kueGrMeAS0"
+    },
+    {
+      "rankingId": "1r7sDqmgD4Q",
+      "musicbrainzId": "b49a8c13-954f-442e-8f27-a210d3f641ed",
+      "releaseMbid": "817a8a39-8f80-4efd-a9a5-6760aa7c09c6",
+      "title": "senpai, notice me!",
+      "artist": "かめりあ feat. ななひら",
+      "album": "4orce!",
+      "year": 2017,
+      "label": null,
+      "genre": null,
+      "albumArt": "https://coverartarchive.org/release/817a8a39-8f80-4efd-a9a5-6760aa7c09c6/front-250",
+      "durationMs": 280000,
+      "score": 8.5,
+      "position": 2,
+      "tier": "A - Essencial",
+      "notes": "",
+      "featured": false,
+      "addedAt": "2026-12-08T13:22:17.628Z",
+      "id": "NrxMg44xwQY"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
