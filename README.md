@@ -15,7 +15,6 @@ Para entender as regras de negócio, o escopo e a arquitetura técnica da aplica
 - [🛠️ Especificação Técnica (PRD)](https://github.com/matmat277/rank-your-music/blob/main/docs/prd.md)
 - [Arquitetura do sistema (architecture)](https://github.com/matmat277/rank-your-music/blob/main/docs/architecture.md)
 
-
 ## 🎨 Design
 
 🎨 Design System - Identidade visual
@@ -31,7 +30,6 @@ Para entender as regras de negócio, o escopo e a arquitetura técnica da aplica
 - JavaScript: ES6+ Vanilla JS + jQuery 4.0.0 e jQuery Mask Plugin 1.14.16 (Utilizads em conjunto para a manipulação dinâmica do DOM, controle de fluxo do formulário multi-etapas, gerenciamento de modais e requisições assincronas).
 - API Fake Local: JSON Server 1.0.0-beta.15 (Empregado como API Fake local para simular a persistência de dados dos cadastros de usuários e suas preferências táticas na coleção `user`).
 - API externa pública: MusicBrainz + Cover art Archive (API para coleta de dados ou informações sobre as músicas requisitadas, cover art é parte da API de MusicBrainz que somente localiza imagem do álbum/música).
-
 
 ## ✅ Checklist | Indicadores de Desempenho (ID) dos Resultados de Aprendizagem (RA)
 
@@ -73,3 +71,11 @@ Para entender as regras de negócio, o escopo e a arquitetura técnica da aplica
 - [x] ID 22 - Realiza requisições assíncronas para uma API fake (ex.: JSON Server) para persistir dados de um formulário.
 - [x] ID 23 - Realiza requisições assíncronas para uma API fake para exibir dados na página.
 - [x] ID 24 - Realiza requisições assíncronas para APIs públicas reais (OpenWeather, ViaCEP etc.), exibindo os dados e tratando erros.
+
+![alt text](docs/screenshots/Dashboard.png)
+
+![alt text](docs/screenshots/LoginScreen.png)
+
+![alt text](docs/screenshots/RankingDetail.png)
+
+![alt text](docs/screenshots/SearchScreen.png)
