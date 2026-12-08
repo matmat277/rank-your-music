@@ -23,6 +23,22 @@
       "password": "sduifhbsiud",
       "createdAt": "2026-12-08T13:26:31.325Z",
       "id": "MdN4TxBrmls"
+    },
+    {
+      "name": "ybsdfgfuiydbfgo8h0789thei0ndf08gher8gne8vdsf8dsf8ghd8sf0gydf8gyfd89ghdf89gh897634h89gfhfgh87dhfg890d",
+      "email": "sdfddsf@gmail.com",
+      "phone": "(42) 98827-1977",
+      "password": "dfgertt34",
+      "createdAt": "2026-12-08T14:21:07.573Z",
+      "id": "dhzS1kvsbBs"
+    },
+    {
+      "name": "asdfg",
+      "email": "asdfg@teste.com",
+      "phone": "(12) 34567-8901",
+      "password": "12345678",
+      "createdAt": "2026-12-08T16:30:46.592Z",
+      "id": "aSRX5C0zE1w"
     }
   ],
   "rankings": [
@@ -257,6 +273,26 @@
       "featured": false,
       "addedAt": "2026-12-08T13:22:17.628Z",
       "id": "NrxMg44xwQY"
+    },
+    {
+      "rankingId": "r1",
+      "musicbrainzId": "034a2172-1ee0-40b7-b4d5-52d4ce2c7593",
+      "releaseMbid": "0129d689-b018-4fb1-be0b-53c830c326c6",
+      "title": "ABC - ABC",
+      "artist": "Junge Dichter und Denker",
+      "album": "Musik, die schlau macht: English Raps",
+      "year": 2010,
+      "label": null,
+      "genre": null,
+      "albumArt": "https://coverartarchive.org/release/0129d689-b018-4fb1-be0b-53c830c326c6/front-250",
+      "durationMs": 174413,
+      "score": 8,
+      "position": 5,
+      "tier": "A - Essencial",
+      "notes": "",
+      "featured": false,
+      "addedAt": "2026-12-08T16:54:22.833Z",
+      "id": "PHM5cvfpapc"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

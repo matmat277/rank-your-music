@@ -1,7 +1,7 @@
 /**
  * Serviço de Autenticação - Rank Your Music
  * Login, cadastro, logout e proteção de rotas via JSON Server e Web Storage.
- * Nota: autenticação demonstrativa acadêmica sem criptografia/JWT para produção.
+ * Nota: Demonstrativo, sem criptografia JWT.
  */
 
 import {
